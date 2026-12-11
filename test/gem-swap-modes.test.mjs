@@ -171,7 +171,8 @@ test("a replay distinguishes invalid input, illegal moves and an exhausted tick 
   }
   assert.throws(() => decodeGame("{"), { name: "ReplayError", code: "invalid-json" });
   assert.throws(() => decodeGame("[]"), { name: "ReplayError", code: "invalid-recording" });
-  assert.throws(() => decodeGame("宝".repeat(87_382)), { name: "ReplayError", code: "save-too-large" });
+  const oversizedText = "宝".repeat(Math.floor((256 * 1024) / 3) + 1);
+  assert.throws(() => decodeGame(oversizedText), { name: "ReplayError", code: "save-too-large" });
 });
 
 test("undo restores the full pre-swap random checkpoint, stays assisted, and survives replay", () => {

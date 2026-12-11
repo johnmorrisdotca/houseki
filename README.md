@@ -732,6 +732,7 @@ pnpm lint               # check formatting and lint with Biome
 pnpm format             # format and apply safe Biome fixes
 pnpm test:coverage      # test the built engines and write the report to coverage/
 pnpm test:package       # pack it as npm does, install it in an empty project, import every entry
+pnpm exec playwright install chromium webkit # install the browsers for local tests
 HOUSEKI_TEST_PORT=8576 pnpm test:demo # run Playwright interactions, screenshots and axe
 pnpm site               # build the native demo into site/
 pnpm docs:site          # build the demo, guides, API pages, search and llms files
