@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: each page of the demo, made from its markup in demo/ and the
 // family's shared head, header, footer and language chooser, with the family's stylesheet, Houseki's own, the page's
 // script and the compiled library beside it, and the API reference made from the source.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { PAGES } from "../demo/words.js";
 import { API_CSS, apiOf, apiPage } from "./api.mjs";
@@ -75,6 +75,12 @@ function render(key) {
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
+// Houseki's light text contrast, carried into the documentation by the site builder.
+appendFileSync(
+  "site/family.css",
+  `\n@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --muted: #656962; } }
+:root[data-theme="light"] { --muted: #656962; }\n`,
+);
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync("site/family-appearance.js", `export const words=${JSON.stringify(FAMILY_WORDS)};`);
 for (const key of Object.keys(PAGES)) writeFileSync(`site/${PAGES[key].file}`, render(key));

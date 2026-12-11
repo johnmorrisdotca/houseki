@@ -6,11 +6,10 @@ const screenshotDir = resolve(process.env.HOUSEKI_SCREENSHOT_DIR ?? "test-output
 await mkdir(screenshotDir, { recursive: true });
 
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
+import { test } from "@playwright/test";
 
 const url = ORIGIN;
-const browser = await chromium.launch();
-try {
+test("piece appearance, saved preferences and API links", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 1024, height: 900 } });
   await serve(page);
   const errors = [];
@@ -108,6 +107,4 @@ try {
   console.log(
     "PASS shared family colours, piece appearance, locale-stable board geometry, persistence and clean API rendering",
   );
-} finally {
-  await browser.close();
-}
+});

@@ -19,6 +19,35 @@ const board = (width, height, placements = [], extra = {}) => {
   return createNatureState({ width, height, cells, seed: "fixture-seed", ...extra });
 };
 
+test.each([
+  ["a mask with a missing position", { activeCells: [true] }, "invalid-mask"],
+  ["a non-boolean mask entry", { activeCells: [true, 1] }, "invalid-mask"],
+  ["an occupied masked position", { activeCells: [false, true], cells: [stone(1), null] }, "invalid-cell"],
+  ["a board with a missing position", { cells: [stone(1)] }, "invalid-cell"],
+  ["a cell that is neither a stone nor an obstacle", { cells: [{ id: 1, kind: "gem" }, null] }, "invalid-cell"],
+  ["a stone without a colour", { cells: [stone(1, ""), null] }, "invalid-cell"],
+  ["an anchored stone that is not magnetic", { cells: [stone(1, "jade", { anchored: true }), null] }, "invalid-cell"],
+  ["an obstacle with a stone colour", { cells: [{ ...obstacle(1), colour: "ruby" }, null] }, "invalid-cell"],
+  ["a non-boolean rule flag", { magneticEnabled: 1 }, "invalid-nature-options"],
+  ["an unknown rebound rule", { reboundDirectionMode: "right" }, "invalid-nature-options"],
+  ["an empty seed", { seed: "" }, "invalid-seed"],
+])("Nature setup rejects %s", (_description, options, code) => {
+  assert.throws(() => createNatureState({ width: 2, height: 1, ...options }), { name: "NatureOptionsError", code });
+});
+
+test("Nature cannot apply attraction to a state with invalid restored counters or rules", () => {
+  const state = board(2, 1, [[0, 0, stone(9, "jade", { magnetic: true })]]);
+  for (const invalid of [
+    { ...state, nextId: 9 },
+    { ...state, randomState: -1 },
+    { ...state, rules: undefined },
+    { ...state, rules: { ...state.rules, reboundEnabled: "yes" } },
+  ]) {
+    assert.throws(() => previewMagneticPulse(invalid), { name: "NatureOptionsError", code: "invalid-nature-options" });
+  }
+  assert.equal(state.cells[0].id, 9);
+});
+
 test("magnetic midpoint collision uses the lower stable ID and keeps both identities", () => {
   const state = board(5, 1, [
     [0, 0, stone(20, "jade", { magnetic: true })],

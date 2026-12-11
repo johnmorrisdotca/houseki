@@ -9,7 +9,7 @@ import { updateEnding } from "./ending.js";
 
 function gemMarkup(gem, extra = "") {
   const target = s.game?.settings.goal === "targets" && s.game.settings.targetIds?.includes(gem.id);
-  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${target ? "goal-target" : ""} ${extra}" aria-label="${gem.colour}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}">${symbols[gem.colour]}</span>`;
+  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${target ? "goal-target" : ""} ${extra}" role="img" aria-label="${gem.colour}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}">${symbols[gem.colour]}</span>`;
 }
 export function render() {
   refreshAppearanceLanguage(s.lang);
@@ -46,10 +46,7 @@ export function render() {
   const oversized = h > 20 || w > 12;
   markBoardRegion(oversized);
   const markup = cells
-    .map(
-      (content, index) =>
-        `<div class="cell${index < w * 3 ? " hidden-row" : ""}" aria-label="${cellLabel(index, w, content)}">${content}</div>`,
-    )
+    .map((content, index) => `<div class="cell${index < w * 3 ? " hidden-row" : ""}">${content}</div>`)
     .join("");
   if (well.dataset.markup !== markup) {
     well.innerHTML = markup;
@@ -100,13 +97,13 @@ export function render() {
     $("#goal-progress").value = placed;
     $("#budget").textContent = `${s.lang === "ja" ? "残り" : "Pieces left"}: ${Math.max(0, total - placed)}`;
   }
+  const t = words[s.lang];
   $("#next").innerHTML = s.game.next
     .map(
       (piece) =>
-        `<div class="next-piece" aria-label="Next: ${piece.join(", ")}">${piece.map((colour) => gemMarkup({ colour })).join("")}</div>`,
+        `<div class="next-piece" role="img" aria-label="${t.next}: ${piece.join(", ")}">${piece.map((colour) => gemMarkup({ colour })).join("")}</div>`,
     )
     .join("");
-  const t = words[s.lang];
   let status =
     s.game.phase === "lost"
       ? s.selectedLevel
@@ -204,12 +201,4 @@ function markBoardRegion(oversized) {
     area.removeAttribute("aria-label");
   }
   updateBoardScroll();
-}
-function cellLabel(index, width, markup) {
-  const y = Math.floor(index / width) - 3;
-  const x = index % width;
-  const gem = markup.match(/aria-label="([a-z]+)/);
-  return gem
-    ? `${markup.includes("goal-target") ? (s.lang === "en" ? "Target " : "目標 ") : ""}${gem[1]} gem, column ${x + 1}, row ${y + 1}`
-    : `Empty, column ${x + 1}, row ${y + 1}`;
 }

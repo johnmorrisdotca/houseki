@@ -32,15 +32,23 @@ export function render() {
   grid.style.setProperty("--rows", height);
   grid.setAttribute("aria-rowcount", height);
   grid.setAttribute("aria-colcount", width);
-  if (grid.children.length !== s.state.board.length)
-    grid.innerHTML = s.state.board
-      .map((_, i) => `<button type="button" class="full-cell" role="gridcell" data-cell="${i}"></button>`)
-      .join("");
+  grid.setAttribute("aria-label", t.board);
+  if (grid.children.length !== height || grid.firstElementChild?.children.length !== width) {
+    grid.innerHTML = Array.from({ length: height }, (_, row) => {
+      const cells = Array.from(
+        { length: width },
+        (_, column) =>
+          `<button type="button" class="full-cell" role="gridcell" data-cell="${row * width + column}"></button>`,
+      );
+      return `<div role="row">${cells.join("")}</div>`;
+    }).join("");
+  }
   const preview = new Set(s.state.toolPreview ?? []);
   const groups = new Set(s.state.selectedIds ?? []);
   const clearing = new Set(s.state.pendingCells ?? []);
   const pendingIds = new Set(s.state.pendingIds ?? []);
-  [...grid.children].forEach((button, cell) => {
+  const buttons = grid.querySelectorAll(".full-cell");
+  buttons.forEach((button, cell) => {
     const gem = s.state.board[cell];
     const portal = s.state.blackHole?.cell === cell;
     button.className = `full-cell${portal ? " portal" : ""}${!mask[cell] ? " masked" : ""}${cell === s.selectedCell || (gem && groups.has(gem.id)) ? " selected" : ""}${preview.has(cell) ? " preview" : ""}${clearing.has(cell) || (gem && pendingIds.has(gem.id)) ? " clearing" : ""}`;
@@ -64,7 +72,7 @@ export function render() {
     );
   });
   settle(grid, previous);
-  if (restoreFocus !== null) grid.children[restoreFocus]?.focus({ preventScroll: true });
+  if (restoreFocus !== null) buttons[restoreFocus]?.focus({ preventScroll: true });
   const legal = s.engine.legalActions(s.state);
   const tools =
     s.state.game === "gem-swap"

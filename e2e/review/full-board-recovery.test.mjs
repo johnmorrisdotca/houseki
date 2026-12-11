@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
+import { test } from "@playwright/test";
 import { ORIGIN, serve } from "../demo.mjs";
 
 const url = ORIGIN;
-const browser = await chromium.launch();
-try {
+test("full-board recovery, progression and available controls", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await serve(page);
   const errors = [];
@@ -248,9 +247,7 @@ try {
   console.log(
     "PASS full-board recovery: reused-seed levels, all six lessons, settings restore, mode clearing, terminal action controls, BASE_PATH=/houseki",
   );
-} finally {
-  await browser.close();
-}
+});
 
 async function assertTerminalControls(page, game) {
   const legal = await page.evaluate(async (gameName) => {

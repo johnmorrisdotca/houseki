@@ -2,6 +2,7 @@
 // whatever the page complains of.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
@@ -13,9 +14,13 @@ const TYPES = {
   ".svg": "image/svg+xml",
 };
 
-export const ORIGIN = "http://houseki.test/houseki";
+const port = Number(process.env.HOUSEKI_TEST_PORT ?? 8576);
+if (!Number.isInteger(port) || port < 8575 || port > 8599) {
+  throw new Error("HOUSEKI_TEST_PORT must be in Houseki's port block (8575–8599)");
+}
+export const ORIGIN = `http://houseki.test:${port}/houseki`;
 
-/** Serve `site/` to a page at http://houseki.test/. */
+/** Serve `site/` to a page at the configured test URL. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");

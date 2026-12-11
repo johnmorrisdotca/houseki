@@ -3,11 +3,10 @@
 // and a board keeps the rows and the square cells it was configured with.
 
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
+import { test } from "@playwright/test";
 import { ORIGIN, serve } from "../demo.mjs";
 
-const browser = await chromium.launch();
-const open = async (path, lang = "en", viewport = { width: 1280, height: 900 }) => {
+const open = async (browser, path, lang = "en", viewport = { width: 1280, height: 900 }) => {
   const page = await browser.newPage({ viewport });
   await serve(page);
   const errors = [];
@@ -19,10 +18,10 @@ const open = async (path, lang = "en", viewport = { width: 1280, height: 900 }) 
   await page.locator(".game-screen .gem:not(.ghost)").first().waitFor();
   return { page, errors };
 };
-try {
+test("board settings, geometry, previews and keyboard controls", async ({ browser }) => {
   // Magnetic Blocks: a level or lesson shows its own board, colours and floor at once, and free play comes back.
   for (const lang of ["en", "ja"]) {
-    const { page, errors } = await open("blocks.html", lang);
+    const { page, errors } = await open(browser, "blocks.html", lang);
     await page.locator("#preset").selectOption("extraWide");
     await page.locator("#colours").selectOption("6");
     await page.locator("#schedule").selectOption("magnetic");
@@ -89,7 +88,7 @@ try {
 
   // Magnetic Impact free play: Space follows the gentle landing preview; hard drop removes supports.
   {
-    const { page, errors } = await open("blocks.html");
+    const { page, errors } = await open(browser, "blocks.html");
     const found = await page.evaluate(async () => {
       const m = await import("./dist/magnetic-blocks.js");
       const board = (transition) =>
@@ -146,7 +145,7 @@ try {
     ["blocks.html", "deep"],
   ]) {
     for (const lang of ["en", "ja"]) {
-      const { page, errors } = await open(path, lang);
+      const { page, errors } = await open(browser, path, lang);
       const region = page.locator(".well-scroll");
       assert.equal(await region.getAttribute("data-oversized"), "false");
       assert.equal(await region.getAttribute("tabindex"), null, "a board that fits is not a place to tab to");
@@ -232,7 +231,7 @@ try {
     ["tools.html", "stone-collapse"],
     ["blocks.html", null],
   ]) {
-    const { page, errors } = await open(path, "en", { width: 1280, height: 1000 });
+    const { page, errors } = await open(browser, path, "en", { width: 1280, height: 1000 });
     if (game) await page.locator("#game").selectOption(game);
     for (const preset of await page
       .locator("#preset option")
@@ -274,6 +273,4 @@ try {
   console.log(
     "PASS level rules shown and given back, the preview matches Space, big boards scroll from the keyboard in both languages, square cells at every size",
   );
-} finally {
-  await browser.close();
-}
+});

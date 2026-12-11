@@ -6,11 +6,10 @@ const screenshotDir = resolve(process.env.HOUSEKI_SCREENSHOT_DIR ?? "test-output
 await mkdir(screenshotDir, { recursive: true });
 
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
+import { test } from "@playwright/test";
 
 const url = ORIGIN;
-const browser = await chromium.launch();
-try {
+test("board and control layout at five viewport sizes", async ({ browser }) => {
   for (const viewport of [
     { width: 360, height: 780 },
     { width: 562, height: 740 },
@@ -66,6 +65,4 @@ try {
   console.log(
     "PASS all five players: 360/562/828/1024/1280px layouts, fixed puzzle dimensions, readable goal text, no clipping or missing modules",
   );
-} finally {
-  await browser.close();
-}
+});

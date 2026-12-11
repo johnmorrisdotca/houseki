@@ -93,9 +93,10 @@ Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/hous
 ### Commands and rules
 
 ```sh
-pnpm check          # lint, types and tests: every game's rules and every campaign's recorded wins
+pnpm check          # Biome, types, build, coverage floor, package, line and size checks
+pnpm test:coverage  # Vitest engine tests, including the recorded campaign wins
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
-pnpm test:demo      # build the demo and play it in a real browser, at a phone's width and a desk's
+HOUSEKI_TEST_PORT=8576 pnpm test:demo # Playwright interactions, screenshots and axe
 pnpm site           # build the demo and the API reference into site/
 ```
 

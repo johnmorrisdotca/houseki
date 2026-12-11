@@ -43,6 +43,8 @@ const text = {
     goalScore: "Reach {n} points.",
     goalLines: "Clear {n} lines.",
     goalStones: "Clear every stone.",
+    boardLabel: "Tsumiki board",
+    trayLabel: "Tray of shapes",
     cell: "Row {row}, column {column}",
     filled: "filled",
     empty: "empty",
@@ -73,6 +75,8 @@ const text = {
     goalScore: "{n}点をめざします。",
     goalLines: "{n}本を消します。",
     goalStones: "石をすべて消します。",
+    boardLabel: "積み木の盤面",
+    trayLabel: "形のトレー",
     cell: "{row}行{column}列",
     filled: "埋まっています",
     empty: "空きです",
@@ -183,6 +187,8 @@ function render() {
   $("#score").textContent = String(game.score);
   $("#lines").textContent = String(game.lines);
   $("#moves").textContent = String(game.moves);
+  $("#grid").setAttribute("aria-label", t("boardLabel"));
+  $("#tray").setAttribute("aria-label", t("trayLabel"));
   const playing = game.phase === "ready";
   const cells = [];
   for (let at = 0; at < BOARD_SIDE * BOARD_SIDE; at += 1) {
@@ -192,7 +198,7 @@ function render() {
     const fits = playing && chosen !== null && canPlace(game, chosen, row, column);
     const state = block ? (block.stone ? t("stone") : t("filled")) : t("empty");
     cells.push(
-      `<button type="button" class="tsumiki-cell" role="gridcell" data-cell="${at}" data-fits="${fits}"${block ? ` data-colour="${block.colour}"` : ""}${block?.stone ? ' data-stone="true"' : ""} aria-label="${t("cell", { row: row + 1, column: column + 1 })}, ${state}"></button>`,
+      `<button type="button" class="tsumiki-cell" data-cell="${at}" data-fits="${fits}"${block ? ` data-colour="${block.colour}"` : ""}${block?.stone ? ' data-stone="true"' : ""} aria-label="${t("cell", { row: row + 1, column: column + 1 })}, ${state}"></button>`,
     );
   }
   $("#grid").innerHTML = cells.join("");
