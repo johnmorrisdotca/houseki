@@ -31,6 +31,8 @@ export default defineConfig({
     {
       name: "chromium-review",
       testMatch: "**/review/*.test.mjs",
+      // Each review case visits several games or viewport sizes in one run.
+      timeout: 300000,
       use: { ...devices["Desktop Chrome"], reducedMotion: "no-preference" },
     },
   ],
