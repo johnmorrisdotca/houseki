@@ -158,6 +158,23 @@ test("canonical replay rejects tampering, malformed inputs, excessive work and f
   assert.throws(() => decodeGame(JSON.stringify(invalidInitial)), ReplayError);
 });
 
+test("a replay distinguishes invalid input, illegal moves and an exhausted tick budget", () => {
+  const save = JSON.parse(encodeGame(createGame({ mode: "relaxed", seed: "replay-errors" })));
+  for (const [operations, code] of [
+    [[null], "invalid-operation"],
+    [[{ count: 0, kind: "ticks" }], "invalid-operation"],
+    [[{ kind: "time", milliseconds: 180_001 }], "invalid-operation"],
+    [[{ action: { from: -1, kind: "swap", to: 0 }, kind: "action" }], "rejected-action"],
+    [Array.from({ length: 28 }, () => ({ count: 3600, kind: "ticks" })), "replay-too-long"],
+  ]) {
+    assert.throws(() => decodeGame(JSON.stringify({ ...save, operations })), { name: "ReplayError", code });
+  }
+  assert.throws(() => decodeGame("{"), { name: "ReplayError", code: "invalid-json" });
+  assert.throws(() => decodeGame("[]"), { name: "ReplayError", code: "invalid-recording" });
+  const oversizedText = "宝".repeat(Math.floor((256 * 1024) / 3) + 1);
+  assert.throws(() => decodeGame(oversizedText), { name: "ReplayError", code: "save-too-large" });
+});
+
 test("undo restores the full pre-swap random checkpoint, stays assisted, and survives replay", () => {
   const start = createGame({ mode: "relaxed", seed: 713 });
   const swap = applyAction(

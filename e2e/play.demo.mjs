@@ -186,7 +186,7 @@ test("both full-board games: stored tools preview, cancel without cost, spend, u
     const move = await page.evaluate(async () => {
       const module = await import("./dist/gem-swap.js");
       const grid = document.querySelector("#grid");
-      const cells = [...grid.children];
+      const cells = [...grid.querySelectorAll(".full-cell")];
       const width = Number(grid.getAttribute("aria-colcount"));
       const height = Number(grid.getAttribute("aria-rowcount"));
       const base = module.createGame({ width, height, tools: true, advancedTools: true, seed: "inspection" });

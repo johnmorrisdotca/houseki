@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
+import { test } from "@playwright/test";
 import { ORIGIN, serve } from "../demo.mjs";
 
 const url = ORIGIN;
-const browser = await chromium.launch();
-try {
+test("nature previews, oversized boards and terminal controls", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await serve(page);
   await page.goto(`${url}/chains.html`);
@@ -166,6 +165,4 @@ try {
   assert.equal(await page.locator("#new").isDisabled(), false);
   assert.equal(await page.locator("#restart").isDisabled(), false);
   console.log("Nature previews, authored settings, oversized-board navigation, and terminal controls passed.");
-} finally {
-  await browser.close();
-}
+});

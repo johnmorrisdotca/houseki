@@ -194,7 +194,7 @@ export function renderHud(force = false) {
     nextPieces
       .map(
         (piece, index) =>
-          `<div class="next-piece" aria-label="${t("next")} ${index + 1}: ${piece.join(", ")}">${piece.map((colour) => gemMarkup({ colour }, "mini")).join("")}</div>`,
+          `<div class="next-piece" role="group" aria-label="${t("next")} ${index + 1}">${piece.map((colour) => gemMarkup({ colour }, "mini")).join("")}</div>`,
       )
       .join("") || `<span class="micro">—</span>`;
   const failedLevel = Boolean(s.selectedLevel && s.game.phase === "finished");

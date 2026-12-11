@@ -342,3 +342,25 @@ test("canonical saves replay settings, gadgets, action order, mid-resolution and
   assert.throws(() => decodeGame(JSON.stringify(badSetting)), /Mode|canonical|mode/);
   assert.throws(() => decodeGame("x".repeat(2 * 1024 * 1024 + 1)), /2 MiB/);
 });
+
+test("a paused save refuses actions outside its recorded order or clock", () => {
+  const initial = createGame({ mode: "arcade", seed: "paused-replay" });
+  const paused = applyAction(advanceTicks(initial, 3).state, { kind: "pause" }).state;
+  const save = JSON.parse(encodeGame(paused));
+  const [pause] = save.actions;
+  const future = save.elapsedTicks + 1;
+  const read = (actions, elapsedTicks = save.elapsedTicks) =>
+    decodeGame(JSON.stringify({ ...save, actions, elapsedTicks }));
+
+  assert.throws(() => read([null]), /Invalid action record/);
+  assert.throws(() => read([{ ...pause, action: { kind: "pause", floor: "calm" } }]), /Invalid action fields/);
+  assert.throws(
+    () => read([{ ...pause, action: { kind: "set-floor-override", floor: "unknown" } }]),
+    /Invalid floor override/,
+  );
+  assert.throws(() => read([pause, pause]), /Invalid action ordering/);
+  assert.throws(() => read([pause, { ...pause, ordinal: 1 }]), /Illegal action/);
+  assert.throws(() => read([pause, { ...pause, tick: future, action: { kind: "resume" } }], future), /run stopped/);
+  assert.throws(() => read([pause], future), /Checkpoint time exceeds the running game clock/);
+  assert.deepEqual(read([pause]), paused);
+});

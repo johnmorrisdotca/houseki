@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
+import { test } from "@playwright/test";
 import * as chains from "../../dist/colour-chains.js";
 import * as triplets from "../../dist/falling-triplets.js";
 import * as swap from "../../dist/gem-swap.js";
@@ -65,8 +65,7 @@ const fixtures = [
   ["chains.html", chains, firstWin(chains)],
 ];
 const url = ORIGIN;
-const browser = await chromium.launch();
-try {
+test("game endings, focus, level progression and restart", async ({ browser }) => {
   for (const viewport of [
     { width: 1280, height: 900 },
     { width: 390, height: 844 },
@@ -123,6 +122,4 @@ try {
   console.log(
     "PASS win/loss result panels, focus, disabled controls, next level, board review and restart across all five players on desktop/phone",
   );
-} finally {
-  await browser.close();
-}
+});

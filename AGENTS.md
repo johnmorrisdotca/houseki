@@ -1,3 +1,5 @@
 # Agents: houseki
 
 - **Ports.** Only 8575 to 8599 (this repo's block): 8575 demo and dev server, 8576 browser tests, 8577 pictures, 8578 and up for anything else and for worktrees. Nothing here opens a port today: the demo tests and the README pictures serve `site/` to the browser through routes. A server or Playwright run of your own names its port explicitly, inside the block, and never falls back to a tool default. Check `lsof -iTCP:<port> -sTCP:LISTEN` before taking one.
+- **Gate.** `pnpm check` runs Biome, strict TypeScript, the build, Vitest with V8 coverage, the installed-package check, and the line and size checks. Use `pnpm lint` and `pnpm format` for Biome, `pnpm test:coverage` for the coverage report, and `pnpm test:package` to check the package on its own. The coverage floors in `vitest.config.ts` may only rise.
+- **Browser tests.** `HOUSEKI_TEST_PORT=8576 pnpm test:demo` runs the Playwright functional tests, screenshot comparisons, and axe accessibility checks. Use your assigned port if it differs. The screenshot baselines use the Linux x64 Playwright image pinned in `.github/workflows/ci.yml`.

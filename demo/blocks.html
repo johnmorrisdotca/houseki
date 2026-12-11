@@ -18,14 +18,16 @@
         <div class="settings-fields">
           <label class="field"><span data-i="campaign">Campaign level</span><select id="level"><option value="">Free play</option></select></label>
           <label class="field"><span data-i="lessonLabel">Lesson</span><select id="lesson"><option value="">No lesson</option></select></label>
-          <section id="objective" class="blocks-objective" hidden aria-live="polite"><div class="objective-heading"><h3 id="objective-title"></h3><span id="objective-marks" class="fam-badge"></span></div><p id="objective-copy"></p></section>
+          <section id="objective" class="blocks-objective" hidden aria-live="polite"><div class="objective-heading">
+            <!-- biome-ignore lint/a11y/useHeadingContent: The selected level or lesson provides this heading before the objective is shown. -->
+            <h3 id="objective-title"></h3><span id="objective-marks" class="fam-badge"></span></div><p id="objective-copy"></p></section>
           <label class="field" data-help-en="Relaxed has no clock, so you can plan each move. Arcade drops pieces on a timer. Daily is today's board, the same for everyone." data-help-ja="リラックスは時間制限がなく、じっくり考えられます。アーケードは一定の間隔で石が落ちます。デイリーは今日の盤面で、全員が同じです。"><span data-i="mode">Mode</span><select id="mode"><option value="relaxed">Relaxed</option><option value="arcade">Arcade</option></select></label>
           <label class="field" data-help-en="The size of the board. Bonus sizes are larger and scroll inside the play area." data-help-ja="盤面の大きさです。ボーナスの大きさは広く、遊ぶ場所の中でスクロールします。"><span data-i="board">Board preset</span><select id="preset"><option value="standard" selected>Standard · 8 × 16</option><option value="extraWide">Extra wide · 16 × 16</option><option value="deep">Deep · 8 × 32</option><option value="large">Large · 16 × 32</option><option value="custom">Custom size</option></select></label>
           <div class="dimension-row"><label class="field"><span data-i="width">Width</span><input class="fam-field" id="width" type="number" min="4" max="16" value="8" inputmode="numeric"></label><label class="field"><span data-i="height">Height</span><input class="fam-field" id="height" type="number" min="4" max="32" value="16" inputmode="numeric"></label></div>
           <label class="field" data-help-en="How many gem colours are in play. Fewer colours make matches easier." data-help-ja="使う宝石の色数です。色が少ないほど、そろえやすくなります。"><span data-i="colours">Colours</span><select id="colours"><option value="4">Four</option><option value="5" selected>Five</option><option value="6">Six</option></select></label>
           <label class="field" data-help-en="How the magnetic floor changes: fixed Calm or Pull, or on a schedule, often or rarely." data-help-ja="磁力の床の変わり方です。「穏やか」か「引き寄せ」に固定するか、頻繁に、またはまれに切り替えます。"><span data-i="schedule">Magnetic floor schedule</span><select id="schedule"><option value="calm">Fixed Calm</option><option value="magnetic">Fixed Pull</option><option value="frequent">Frequent</option><option value="rare">Rare</option></select></label>
           <label class="check"><input type="checkbox" id="impact"><span data-i="impact">Magnetic Impact on hard drop</span></label>
-          <div class="fam-actions"><button class="fam-button" id="new" data-accent="true" data-i="new">New game</button><button class="fam-button" id="restart" data-i="restart">Restart</button></div>
+          <div class="fam-actions"><button type="button" class="fam-button" id="new" data-accent="true" data-i="new">New game</button><button type="button" class="fam-button" id="restart" data-i="restart">Restart</button></div>
           <p id="pending" class="micro" hidden>Settings changed. Select New game to apply.</p>
           <p id="size-error" class="fam-error" hidden></p>
           <p class="micro" data-i="help">Rotate the 2×2 block. Calm keeps bonded gems together; Pull separates them into columns.</p>
@@ -38,25 +40,26 @@
         </div>
       </details>
     </aside>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: This section receives focus for game keyboard controls. -->
     <section class="fam-felt game-screen" tabindex="0" aria-label="Magnetic Blocks game">
       <div class="panel-head"><h2 data-i="title">Magnetic Blocks</h2><div class="stats"><span><b data-i="score">Score</b> <output id="score">0</output></span><span><b data-i="bestChain">Best chain</b> <output id="chain">0</output></span><span><b data-i="placed">Placed</b> <output id="placed">0</output>/<span id="piece-limit">200</span><progress id="placement-progress" max="200" value="0" aria-label="Placed pieces"></progress></span><span class="time-stat"><b data-i="time">Time</b> <output id="elapsed">00:00</output></span></div></div>
       <div class="play-area blocks-play-area">
         <section class="preview-strip" aria-label="Upcoming pieces"><div><b data-i="next">Next</b><div id="next" class="next"></div></div><div class="floor-next"><b data-i="nextFloor">Next floor</b><span id="next-floor" class="floor-chip"></span></div></section>
-        <div class="board-column"><div class="well-scroll" tabindex="0" role="region" aria-label="Magnetic Blocks board"><div class="well-wrap material-ivory"><div id="well" class="well" role="img" aria-label="Magnetic Blocks board"></div><div class="loss-line"></div><div id="floor-line" class="floor-line" aria-label="Current floor"></div></div></div>
-        <div class="board-nav" hidden><button class="fam-button" data-scroll="top" data-i="scrollTop">Top</button><button class="fam-button" data-scroll="bottom" data-i="scrollBottom">Bottom</button><output class="scroll-position" aria-label="Board scroll position">0%</output></div></div>
+        <div class="board-column"><div class="well-scroll"><div class="well-wrap material-ivory"><div id="well" class="well" role="img" aria-label="Magnetic Blocks board"></div><div class="loss-line"></div><div id="floor-line" class="floor-line" aria-hidden="true"></div></div></div>
+        <div class="board-nav" hidden><button type="button" class="fam-button" data-scroll="top" data-i="scrollTop">Top</button><button type="button" class="fam-button" data-scroll="bottom" data-i="scrollBottom">Bottom</button><output class="scroll-position" aria-label="Board scroll position">0%</output></div></div>
         <section class="game-info"><div class="current-floor"><span data-i="currentFloor">Current floor</span><strong id="current-floor" class="floor-chip"></strong></div><p id="status" aria-live="polite">Place the block</p><div id="goal-hud" class="goal-hud" hidden><span id="goal-text"></span><progress id="goal-progress" max="3" value="0"></progress></div><div class="lock-meter" id="lock-wrap" hidden><label for="lock-progress" data-i="lock">Landing</label><progress id="lock-progress" max="24" value="0"></progress></div><p id="hits" class="micro" aria-live="polite"></p></section>
       </div>
-      <section class="switch-tray" aria-labelledby="switch-title"><div class="tray-head"><h3 id="switch-title" data-i="floorSwitch">Floor Switch</h3><span id="charges" class="fam-badge">1</span></div><p data-i="switchHelp">Choose the floor for this block. Review its preview, then apply by placing or dropping.</p><div class="tray-options"><button class="fam-button" data-floor="calm" data-i="calm">Calm</button><button class="fam-button" data-floor="magnetic" data-i="pull">Pull</button><button class="fam-button" id="cancel-floor" data-i="cancel">Cancel</button><button class="fam-button apply-floor" id="apply-floor" data-accent="true" data-i="apply">Apply with this floor</button></div><p id="floor-preview" class="micro" aria-live="polite"></p></section>
+      <section class="switch-tray" aria-labelledby="switch-title"><div class="tray-head"><h3 id="switch-title" data-i="floorSwitch">Floor Switch</h3><span id="charges" class="fam-badge">1</span></div><p data-i="switchHelp">Choose the floor for this block. Review its preview, then apply by placing or dropping.</p><div class="tray-options"><button type="button" class="fam-button" data-floor="calm" data-i="calm">Calm</button><button type="button" class="fam-button" data-floor="magnetic" data-i="pull">Pull</button><button type="button" class="fam-button" id="cancel-floor" data-i="cancel">Cancel</button><button type="button" class="fam-button apply-floor" id="apply-floor" data-accent="true" data-i="apply">Apply with this floor</button></div><p id="floor-preview" class="micro" aria-live="polite"></p></section>
       <div class="controls">
-        <button data-action="left" class="fam-button" aria-label="Left">←</button>
-        <button data-action="rotate-anticlockwise" class="fam-button" data-i="rotateLeft">↶ Rotate</button>
-        <button data-action="rotate-clockwise" class="fam-button" data-i="rotateRight">↷ Rotate</button>
-        <button data-action="right" class="fam-button" aria-label="Right">→</button>
-        <button data-action="soft-drop" class="fam-button soft">↓</button>
-        <button data-action="hard-drop" class="fam-button drop" data-accent="true" hidden>Hard drop</button>
-        <button data-action="land" class="fam-button place">Place</button>
-        <button data-action="pause" class="fam-button pause">Pause</button>
-        <button data-action="resume" class="fam-button resume" hidden>Continue</button>
+        <button type="button" data-action="left" class="fam-button" aria-label="Left">←</button>
+        <button type="button" data-action="rotate-anticlockwise" class="fam-button" data-i="rotateLeft">↶ Rotate</button>
+        <button type="button" data-action="rotate-clockwise" class="fam-button" data-i="rotateRight">↷ Rotate</button>
+        <button type="button" data-action="right" class="fam-button" aria-label="Right">→</button>
+        <button type="button" data-action="soft-drop" class="fam-button soft">↓</button>
+        <button type="button" data-action="hard-drop" class="fam-button drop" data-accent="true" hidden>Hard drop</button>
+        <button type="button" data-action="land" class="fam-button place">Place</button>
+        <button type="button" data-action="pause" class="fam-button pause">Pause</button>
+        <button type="button" data-action="resume" class="fam-button resume" hidden>Continue</button>
       </div>
       <p class="micro keys" data-i="keys">← → move · ↑/Z/X rotate · Space drop/place · keypad 4/6/7/9/5/2 · Esc pause</p>
     </section>

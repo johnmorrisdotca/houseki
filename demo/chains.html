@@ -19,7 +19,7 @@
       <p id="lesson-guide" hidden></p>
       <label class="field" data-help-en="The size of the board. Bonus sizes are larger and scroll inside the play area." data-help-ja="盤面の大きさです。ボーナスの大きさは広く、遊ぶ場所の中でスクロールします。"><span data-i="board">Board</span><select id="preset"><option value="narrow">Narrow</option><option value="standard" selected>Standard</option><option value="wide">Wide</option><option value="tall">Tall</option><option value="deep">Deep · bonus</option><option value="large">Large · bonus</option><option value="extraWide">Extra wide · bonus</option></select></label>
       <label class="field" data-help-en="How many gem colours are in play. Fewer colours make matches easier." data-help-ja="使う宝石の色数です。色が少ないほど、そろえやすくなります。"><span data-i="colours">Colours</span><select id="colours"><option value="4">Four</option><option value="5" selected>Five</option><option value="6">Six</option></select></label>
-      <div class="fam-actions"><button class="fam-button" id="new" data-accent="true" data-i="new">New game</button><button class="fam-button" id="restart" data-i="restart">Restart</button></div>
+      <div class="fam-actions"><button type="button" class="fam-button" id="new" data-accent="true" data-i="new">New game</button><button type="button" class="fam-button" id="restart" data-i="restart">Restart</button></div>
       <p data-i="help">Rotate the pair and connect four of one colour. The two stones settle independently after landing.</p>
       <p id="pending" class="micro" hidden>Settings changed. Select New game to apply.</p>
       <p class="micro" data-i="keys">Keyboard: ← → move · Z / X cycle · Space place</p>
@@ -32,22 +32,23 @@
       <label class="check"><input id="sound" type="checkbox"><span data-i="sound">Sound effects</span></label>
       </div>
     </aside>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: This section receives focus for game keyboard controls. -->
     <section class="fam-felt game-screen" tabindex="0" aria-label="Colour Chains game">
       <div class="panel-head"><h2 data-i="title">Colour Chains</h2><div class="stats"><span><b data-i="score">Score</b> <output id="score">0</output></span><span><b data-i="chain">Best chain</b> <output id="chain">0</output></span></div></div><section id="run-progress" class="run-progress" hidden><span id="run-progress-label">Resolved pairs</span><output id="run-progress-count">0 / 60</output><progress id="run-progress-bar" max="60" value="0" aria-label="Resolved pairs"></progress></section>
       <div class="play-area">
-        <section id="objective" hidden><p id="goal-text"></p><progress id="goal-progress" max="1" value="0"></progress><p id="budget"></p></section><div class="well-scroll" tabindex="0" role="region" aria-label="Colour Chains board"><div class="well-wrap"><div id="well" class="well" role="img" aria-label="Gem board"></div><div class="loss-line"></div></div></div><div class="board-nav" hidden><button class="fam-button" data-scroll="top" data-i="scrollTop">Top</button><button class="fam-button" data-scroll="bottom" data-i="scrollBottom">Bottom</button><output class="scroll-position" aria-label="Board scroll position">0%</output></div>
+        <section id="objective" hidden><p id="goal-text"></p><progress id="goal-progress" max="1" value="0"></progress><p id="budget"></p></section><div class="well-scroll"><div class="well-wrap"><div id="well" class="well" role="img" aria-label="Gem board"></div><div class="loss-line"></div></div></div><div class="board-nav" hidden><button type="button" class="fam-button" data-scroll="top" data-i="scrollTop">Top</button><button type="button" class="fam-button" data-scroll="bottom" data-i="scrollBottom">Bottom</button><output class="scroll-position" aria-label="Board scroll position">0%</output></div>
         <section class="next-wrap"><h3 data-i="next">Next</h3><div id="next" class="next"></div><p id="status" aria-live="polite">Place the pair</p></section>
       </div>
       <div class="controls">
-        <button data-action="left" class="fam-button" aria-label="Left">←</button>
-        <button data-action="cycle-backward" class="fam-button" data-i="reverse">Reverse cycle</button>
-        <button data-action="cycle-forward" class="fam-button" data-i="cycle">Cycle</button>
-        <button data-action="right" class="fam-button" aria-label="Right">→</button>
-        <button data-action="soft-drop" class="fam-button soft">Down</button>
-        <button data-action="hard-drop" class="fam-button drop">Drop</button>
-        <button data-action="place" class="fam-button place" data-accent="true">Place</button>
-        <button data-action="pause" class="fam-button pause">Pause</button>
-        <button data-action="resume" class="fam-button resume" hidden>Continue</button>
+        <button type="button" data-action="left" class="fam-button" aria-label="Left">←</button>
+        <button type="button" data-action="cycle-backward" class="fam-button" data-i="reverse">Reverse cycle</button>
+        <button type="button" data-action="cycle-forward" class="fam-button" data-i="cycle">Cycle</button>
+        <button type="button" data-action="right" class="fam-button" aria-label="Right">→</button>
+        <button type="button" data-action="soft-drop" class="fam-button soft">Down</button>
+        <button type="button" data-action="hard-drop" class="fam-button drop">Drop</button>
+        <button type="button" data-action="place" class="fam-button place" data-accent="true">Place</button>
+        <button type="button" data-action="pause" class="fam-button pause">Pause</button>
+        <button type="button" data-action="resume" class="fam-button resume" hidden>Continue</button>
       </div>
     </section>
   </div>

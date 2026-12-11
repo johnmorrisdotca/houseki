@@ -17,7 +17,7 @@ import {
   restartGame,
   statusOf,
   tutorialManifest,
-} from "../src/tsumiki.ts";
+} from "../dist/tsumiki.js";
 
 const cell = (row, column) => row * BOARD_SIDE + column;
 const placeAt = (state, slot, row, column) => applyAction(state, { kind: "place", slot, row, column });
@@ -170,6 +170,19 @@ test("a save is played again from its moves, so it cannot claim what they do not
   assert.throws(() => decodeGame(JSON.stringify({ v: 1, game: "other", settings: game.settings, moves: [] })));
   assert.deepEqual(restartGame(game).tray, createGame({ seed: "i" }).tray);
   assert.equal(restartGame(game).moves, 0);
+});
+
+test("a Daily resumes and restarts on its original date, with only legal integer placements", () => {
+  const daily = createGame({ mode: "daily", dailyDate: "2026-10-30" });
+  const moved = applyAction(daily, legalActions(daily)[0]).state;
+  assert.equal(moved.moves, 1);
+  const encoded = encodeGame(moved);
+  assert.deepEqual(decodeGame(encoded), moved);
+  assert.deepEqual(restartGame(moved), daily);
+
+  const saved = JSON.parse(encoded);
+  saved.moves[0][1] = 0.5;
+  assert.throws(() => decodeGame(JSON.stringify(saved)), /not a move of Tsumiki/);
 });
 
 test("every level is won by its recorded moves, through the engine and through a save", () => {

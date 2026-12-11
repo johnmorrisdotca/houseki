@@ -15,7 +15,7 @@ function gemMarkup(gem, extra = "") {
     extra.includes("gravity-destination") || extra.includes("power-drop-ghost")
       ? 'style="position:absolute;inset:6%;pointer-events:none"'
       : "";
-  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${gem.magnetic ? "magnetic" : ""} ${target ? "goal-target" : ""} ${extra}" ${overlay} aria-label="${gem.colour}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}">${symbols[gem.colour]}${gem.magnetic ? '<small aria-label="magnetic">✧</small>' : ""}</span>`;
+  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${gem.magnetic ? "magnetic" : ""} ${target ? "goal-target" : ""} ${extra}" ${overlay} role="img" aria-label="${gem.colour}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}${gem.magnetic ? (s.lang === "en" ? ", magnetic" : ", 磁力あり") : ""}">${symbols[gem.colour]}${gem.magnetic ? '<small aria-hidden="true">✧</small>' : ""}</span>`;
 }
 export function render() {
   refreshAppearanceLanguage(s.lang);
@@ -87,7 +87,7 @@ export function render() {
       let current = content;
       if (clearCells.has(index) && s.game.board[index])
         current = gemMarkup(s.game.board[index], s.game.phase === "clear-remove" ? "removing" : "marked");
-      return `<div class="cell${index < w * 3 ? " hidden-row" : ""}" data-cell="${index}" aria-label="${cellLabel(index, w, current)}">${current}</div>`;
+      return `<div class="cell${index < w * 3 ? " hidden-row" : ""}" data-cell="${index}">${current}</div>`;
     })
     .join("");
   if (well.dataset.markup !== markup) {
@@ -144,7 +144,7 @@ export function render() {
   $("#next").innerHTML = s.game.next
     .map(
       (piece, pieceIndex) =>
-        `<div class="next-piece" aria-label="Next: ${piece.join(", ")}">${piece.map((colour, index) => gemMarkup({ colour, magnetic: s.game.nextMagnetic?.[pieceIndex]?.[index] })).join("")}</div>`,
+        `<div class="next-piece" role="group" aria-label="${words[s.lang].next} ${pieceIndex + 1}">${piece.map((colour, index) => gemMarkup({ colour, magnetic: s.game.nextMagnetic?.[pieceIndex]?.[index] })).join("")}</div>`,
     )
     .join("");
   const t = words[s.lang];
@@ -266,12 +266,4 @@ function markBoardRegion(oversized) {
     area.removeAttribute("aria-label");
   }
   updateBoardScroll();
-}
-function cellLabel(index, width, markup) {
-  const y = Math.floor(index / width) - 3;
-  const x = index % width;
-  const gem = markup.match(/aria-label="([a-z]+)/);
-  return gem
-    ? `${markup.includes("goal-target") ? (s.lang === "en" ? "Target " : "目標 ") : ""}${gem[1]} gem, column ${x + 1}, row ${y + 1}`
-    : `Empty, column ${x + 1}, row ${y + 1}`;
 }
