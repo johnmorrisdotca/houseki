@@ -32,6 +32,10 @@
     "./magnetic-blocks": {
       "minified": 353232,
       "gzip": 27555
+    },
+    "./catalogue": {
+      "minified": 1725176,
+      "gzip": 129388
     }
   }
 }

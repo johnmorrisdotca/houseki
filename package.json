@@ -5,15 +5,19 @@
   "keywords": [
     "accessible",
     "arashi",
+    "block-puzzle",
     "browser",
     "campaign",
     "cascade",
+    "chain-reaction",
     "colour-chains",
     "deterministic",
+    "falling-block-puzzle",
     "falling-triplets",
     "game-engine",
     "gem-puzzle",
     "gem-swap",
+    "gems",
     "gravity",
     "immutable",
     "itsutsu",
@@ -29,11 +33,16 @@
     "puzzle-game",
     "seeded-random",
     "shizen",
+    "single-player",
     "stone-collapse",
     "swap-game",
     "touch",
     "typescript",
-    "zero-dependencies"
+    "zero-dependencies",
+    "パズル",
+    "宝石",
+    "落ちもの",
+    "連鎖"
   ],
   "homepage": "https://johnmorrisdotca.github.io/houseki/",
   "repository": {
@@ -94,6 +103,11 @@
       "types": "./dist/magnetic-blocks.d.ts",
       "import": "./dist/magnetic-blocks.js",
       "default": "./dist/magnetic-blocks.js"
+    },
+    "./catalogue": {
+      "types": "./dist/catalogue.d.ts",
+      "import": "./dist/catalogue.js",
+      "default": "./dist/catalogue.js"
     }
   },
   "files": [
