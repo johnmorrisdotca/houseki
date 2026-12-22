@@ -9,6 +9,8 @@ description: Read the original complete source tree and engine design.
 
 ```text
 src/
+├── catalogue.ts
+├── tags.data.ts
 ├── colour-chains/
 │   ├── challenge.ts
 │   ├── content.data.ts

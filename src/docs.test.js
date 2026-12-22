@@ -8,9 +8,11 @@ import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const readme = readFileSync("README.md", "utf8");
 
-/** A README section's text, from its heading to the next heading of the same level. */
+const referenceGuide = readFileSync("docs/guides/reference.md", "utf8");
+
+/** A README section's text, from its heading (English, or English / Japanese) to the next heading of the same level. */
 const section = (heading) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
+  const from = readme.search(new RegExp(`\n## ${heading}(?: / [^\n]*)?\n`));
   if (from < 0) throw new Error(`no “## ${heading}” in the README`);
   const next = readme.indexOf("\n## ", from + 5);
   return readme.slice(from, next < 0 ? undefined : next);
@@ -34,12 +36,13 @@ describe("the documents", () => {
     expect(log).toMatch(new RegExp(`^## \\[(${pkg.version.replace(/\./g, "\\.")}|Unreleased)\\]`, "m"));
   });
 
-  it("name in the README every entry package.json exports, and no other", () => {
+  it("name in the README or the reference guide every entry package.json exports, and no other", () => {
     const exported = Object.keys(pkg.exports)
       .filter((key) => key !== ".")
       .map((key) => `${pkg.name}/${key.slice(2)}`);
-    for (const entry of exported) expect(readme, entry).toContain(`${entry}`);
-    const named = new Set([...readme.matchAll(/@johnmorrisdotca\/houseki\/([a-z-]+)/g)].map((match) => match[1]));
+    const both = `${readme}\n${referenceGuide}`;
+    for (const entry of exported) expect(both, entry).toContain(`${entry}`);
+    const named = new Set([...both.matchAll(/@johnmorrisdotca\/houseki\/([a-z-]+)/g)].map((match) => match[1]));
     for (const name of named) expect(exported, name).toContain(`${pkg.name}/${name}`);
   });
 

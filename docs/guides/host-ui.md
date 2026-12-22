@@ -17,4 +17,4 @@ Render from state; send native actions back to the engine and replace state with
 
 ## Use the shipped demo
 
-The four demo pages share language and cloth choices, while each game has its own controls and saved progress. Docs links follow the current English/Japanese selection on every page. The API index retains old anchors and links to individual export pages. Houseki’s native embedding work remains deferred; this rollout adds documentation and does not introduce an iframe builder or a public mount API. See the existing [theming](../../README.md#theming) and [accessibility](../../README.md#accessibility) guidance for the shipped player.
+The four demo pages share language and cloth choices, while each game has its own controls and saved progress. Docs links follow the current English/Japanese selection on every page. The API index retains old anchors and links to individual export pages. Houseki’s native embedding work remains deferred; this rollout adds documentation and does not introduce an iframe builder or a public mount API. See the existing [theming](reference.md#theming) and [accessibility](accessibility.md) guidance for the shipped player.
