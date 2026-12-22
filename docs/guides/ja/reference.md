@@ -23,11 +23,11 @@ description: "エントリーポイント、最初に覚える呼び出し、デ
 
 | 呼び出し | 働き |
 | --- | --- |
-| `createGame(options)` and `createLevel(number)` | シードから自由に遊ぶゲームを作る、難しさ順のチャレンジを作る |
+| `createGame(options)` と `createLevel(number)` | シードから作る自由遊びのゲームと、難しさ順のチャレンジ |
 | `applyAction(state, action)` | `{ state, events, accepted }`：新しい状態、起きたこと、操作が許されたか |
 | `advanceTicks(state, n)` | 時間の経過。時計ではなく、刻みの数で指定します |
 | `legalActions(state)` | 今できる操作のすべて |
-| `encodeGame(state)` and `decodeGame(text)` | ゲームを文字列で保存し、戻します。確認に通らない保存はエラーで拒否します |
+| `encodeGame(state)` と `decodeGame(text)` | ゲームを文字列で保存し、戻します。確認に通らない保存はエラーで拒否します |
 | `statusOf(state)` | 状態（phase）、点数、画面に出すために必要な情報 |
 
 ## 見た目の変更

@@ -91,10 +91,10 @@ Or straight from a page, with nothing to build:
 
 ## Features / 機能
 
-- **Six games**, each its own engine and its own entry point: [Falling Triplets](docs/design/01-FALLING-TRIPLETS.md), [Stone Collapse](docs/design/02-STONE-COLLAPSE.md), [Colour Chains](docs/design/03-COLOUR-CHAINS.md) [Gem Swap](docs/design/04-GEM-SWAP.md) and [Magnetic Blocks](docs/design/CAMPAIGN-EXTENSIONS.md).
-  **6つのゲーム**：それぞれ独立したエンジンと読み込み先があります。[三つの宝石](docs/design/01-FALLING-TRIPLETS.md)、[ストーンコラプス](docs/design/02-STONE-COLLAPSE.md)、[色の連鎖](docs/design/03-COLOUR-CHAINS.md)、[ジェムスワップ](docs/design/04-GEM-SWAP.md)、[磁石ブロック](docs/design/CAMPAIGN-EXTENSIONS.md)です。
+- **Six games**, each its own engine and its own entry point: [Falling Triplets](docs/design/01-FALLING-TRIPLETS.md), [Stone Collapse](docs/design/02-STONE-COLLAPSE.md), [Colour Chains](docs/design/03-COLOUR-CHAINS.md), [Gem Swap](docs/design/04-GEM-SWAP.md), [Magnetic Blocks](docs/design/CAMPAIGN-EXTENSIONS.md) and Tsumiki.
+  **6つのゲーム**：それぞれ独立したエンジンと読み込み先があります。[三つの宝石](docs/design/01-FALLING-TRIPLETS.md)、[ストーンコラプス](docs/design/02-STONE-COLLAPSE.md)、[色の連鎖](docs/design/03-COLOUR-CHAINS.md)、[ジェムスワップ](docs/design/04-GEM-SWAP.md)、[磁石ブロック](docs/design/CAMPAIGN-EXTENSIONS.md)、積み木です。
 - **Graded campaigns and lessons**: 100 Falling Triplets, 50 Colour Chains, 100 Stone Collapse, 50 Gem Swap, 128 Magnetic Blocks, 128 Shizen, 128 Arashi and 64 Tsumiki challenges (748 total), ordered by measured difficulty, each with a recorded winning play that the tests replay, and three guided lessons for each game. The boards are original, regenerated from a script, and a challenge keeps its identity if the order changes.
-  **難しさ順のキャンペーンとレッスン**：三つの宝石100、色の連鎖50、ストーンコラプス100、ジェムスワップ50、磁石ブロック128、自然128、嵐128、積み木64のチャレンジ（全部で748）があります。測った難しさの順に並び、どれにもテストで再生する勝利の手順があり、各ゲームに3つの案内付きレッスンがあります。盤はオリジナルで、スクリプトから作り直せます。順番が変わっても、チャレンジの識別は変わりません。
+  **難しさ順のキャンペーンとレッスン**：三つの宝石100、色の連鎖50、ストーンコラプス100、ジェムスワップ50、磁石ブロック128、自然128、嵐128、積み木64のチャレンジ（全部で748）があります。測った難しさの順に並び、どれにもテストで再生する勝利の手順があり、各ゲームに3つの案内付きレッスンがあります。盤はオリジナルで、スクリプトから作り直せます。順番が変わっても、各チャレンジの ID は変わりません。
 - **Three modes**: Relaxed (no clock, plan each move), Arcade (a timer drops the pieces) and Daily (the same board for everyone on a date).
   **3つのモード**：じっくり考える（時計なしで1手ずつ考える）、時間で落ちる（タイマーで駒が落ちる）、毎日のチャレンジ（同じ日は誰でも同じ盤）。
 - **Seeded and replayable**: a state is made from a seed and a list of actions, so a save is that list, and it decodes to exactly the board it came from.
@@ -291,9 +291,9 @@ The engine draws nothing, so a page draws the state. Save this as a file and ser
 
 ### A challenge won by its recorded play / 記録された手順で勝つチャレンジ
 
-Every graded challenge ships a winning play, and the tests replay all 684. A server can do the same to check that a client really won, with no screen: start the level, make the recorded moves, and read the phase.
+Every graded challenge ships a winning play, and the tests replay all 748. A server can do the same to check that a client really won, with no screen: start the level, make the recorded moves, and read the phase.
 
-難しさ順のチャレンジにはすべて勝利の手順が付いていて、テストは684すべてを再生します。サーバーも同じ方法で、画面なしでクライアントが本当に勝ったかを確かめられます。レベルを始め、記録された手を指して、状態（phase）を読みます。
+難しさ順のチャレンジにはすべて勝利の手順が付いていて、テストは748すべてを再生します。サーバーも同じ方法で、画面なしでクライアントが本当に勝ったかを確かめられます。レベルを始め、記録された手を指して、状態（phase）を読みます。
 
 ```ts
 import { advanceTicks, applyAction, createLevel, levelManifest, statusOf } from "@johnmorrisdotca/houseki/falling-triplets";
@@ -486,13 +486,13 @@ The demo is in English and Japanese: every lesson and challenge title, button, s
 
 Physical-device feel testing, a fluent Japanese review and human difficulty review of the campaigns are next, and new techniques for later campaigns. [docs/COVERAGE.md](docs/COVERAGE.md) says what is verified by tests and what is not. Nothing here is promised for a date.
 
-次は、実機での操作感の確認、流暢な日本語の見直し、キャンペーンの難しさの人による見直し、そして後のキャンペーン向けの新しい仕組みです。テストで確かめていることと、そうでないことは [docs/COVERAGE.md](docs/COVERAGE.md) にあります。どれも時期は約束していません。
+次は、実機での操作感の確認、日本語が得意な人による見直し、キャンペーンの難しさの人による見直し、そして後のキャンペーン向けの新しい仕組みです。テストで確かめていることと、そうでないことは [docs/COVERAGE.md](docs/COVERAGE.md) にあります。どれも時期は約束していません。
 
 ## Architecture / 構成
 
 The [architecture guide](docs/guides/architecture.md) preserves the complete source tree and design explanation. Each native engine keeps its own types, immutable transitions, content and replay boundary.
 
-[構成ガイド](docs/guides/ja/architecture.md)には、ソースの全体の一覧と設計の説明を残しています。各エンジンは、それぞれの型、変更しない状態の切り替え、内容、再生の区切りを持ちます。
+[構成ガイド](docs/guides/ja/architecture.md)には、ソースの全体の一覧と設計の説明を残しています。型、状態を書き換えない切り替え、内容、再生の扱いは、エンジンごとに分かれています。
 
 ## The name / 名前
 

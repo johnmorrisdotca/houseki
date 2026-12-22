@@ -15,7 +15,7 @@ console.log(result.accepted,landingY(result.state));
 console.log(advanceTicks(result.state,1).state.phase);
 ```
 
-Falling Triplets cycles a rigid vertical triplet. Colour Chains rotates a pivot and satellite, then allows independently settled stones. Both advance at 60 logical ticks per second; a host’s frame rate is not the rules clock. Relaxed play and authored challenges avoid a forced falling clock. Resolve clears and gravity before interpreting the next playable phase.
+Falling Triplets cycles a rigid vertical triplet. Colour Chains rotates a pivot and satellite, then allows independently settled stones. Both advance at 60 logical ticks per second; a host’s frame rate is not the rules clock. Relaxed play and Colour Chains challenges avoid a forced falling clock; in Falling Triplets challenges the piece falls as ticks advance. Resolve clears and gravity before interpreting the next playable phase.
 
 ## Schedule held input
 
