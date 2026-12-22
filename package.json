@@ -130,7 +130,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "1.4.0",
+    "@johnmorrisdotca/kazoku-ui": "1.9.0",
     "@playwright/test": "1.63.0",
     "@vitest/coverage-v8": "5.0.3",
     "typescript": "^5.9.0",
