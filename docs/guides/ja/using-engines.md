@@ -5,7 +5,7 @@ order: 2
 description: "読み込み先、共通の呼び出し、デモの動かし方です。"
 ---
 
-ゲームは `@johnmorrisdotca/houseki/falling-triplets`、`@johnmorrisdotca/houseki/stone-collapse`、`@johnmorrisdotca/houseki/colour-chains`、`@johnmorrisdotca/houseki/gem-swap`、`@johnmorrisdotca/houseki/magnetic-blocks` から直接読み込めます。引き寄せ、跳ね返り、環境の決まった処理は `@johnmorrisdotca/houseki/nature` です。メインのエントリー `@johnmorrisdotca/houseki` は、同じ名前を `fallingTriplets`、`stoneCollapse`、`colourChains`、`gemSwap`、`nature`、`magneticBlocks` の名前空間にまとめています。エンジンは DOM、保存領域、ネットワークに触れません。
+ゲームは `@johnmorrisdotca/houseki/falling-triplets`、`@johnmorrisdotca/houseki/stone-collapse`、`@johnmorrisdotca/houseki/colour-chains`、`@johnmorrisdotca/houseki/gem-swap`、`@johnmorrisdotca/houseki/magnetic-blocks`、`@johnmorrisdotca/houseki/tsumiki` から直接読み込めます。引き寄せ、跳ね返り、環境の決まった処理は `@johnmorrisdotca/houseki/nature` です。メインのエントリー `@johnmorrisdotca/houseki` は、同じ名前を `fallingTriplets`、`stoneCollapse`、`colourChains`、`gemSwap`、`nature`、`magneticBlocks`、`tsumiki` の名前空間にまとめています。エンジンは DOM、保存領域、ネットワークに触れません。
 
 どのエンジンも同じように使えます。
 

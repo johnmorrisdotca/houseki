@@ -596,9 +596,9 @@ Ideas, bug reports and pull requests are welcome in the [issues](https://github.
 
 ## Changes / 変更
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.5.0, adds Tsumiki, a sixth game.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds tags to all 748 challenges, searched through the new `catalogue` entry, and puts this README in two languages.
 
-すべてのリリースは [CHANGELOG.md](./CHANGELOG.md) に記録しています。最新のリリース 0.5.0 では、6つ目のゲームの積み木を追加しました。
+すべてのリリースは [CHANGELOG.md](./CHANGELOG.md) に記録しています。最新のリリース 0.6.0 では、748のチャレンジすべてにタグを付けて新しい `catalogue` エントリーで探せるようにし、この README を英語と日本語にしました。
 
 ## Licence / ライセンス
 

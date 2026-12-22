@@ -4,9 +4,17 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
+### Added
+
 - A new entry, `@johnmorrisdotca/houseki/catalogue`, lists all 748 challenges with tags by kind (game, pieces, goal, difficulty and more) in English and Japanese, and finds and counts them by text or tag. 種類のタグ（ゲーム、駒、目標、難しさなど）で、748のチャレンジを日本語と英語で探せるようになりました。
+
+### Changed
+
 - Source files over 500 lines are split by what they do (the nature, Stone Collapse, Falling Triplets and Gem Swap engines, the level generators and their tests), with the same exports and no change to the package. `pnpm check` now runs `scripts/check-max-lines.mjs`, which fails a file over 500 lines.
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
+- The README is in English and Japanese, and its detail has moved into new guides, each in both languages. README を英語と日本語にし、詳しい説明を両方の言葉のガイドに移しました。
 
 ## [0.5.0] - 2026-11-02
 
@@ -144,7 +152,8 @@ Nothing that was exported has changed. The README is the family's one layout, in
 - An experimental Magnetic Blocks engine with bonded squares, magnetic floor schedules, a Floor Switch and impact drops.
 - Typed entry points, a generated API reference, an MIT licence and reproducible package checks.
 
-[Unreleased]: https://github.com/johnmorrisdotca/houseki/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/johnmorrisdotca/houseki/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/johnmorrisdotca/houseki/compare/v0.4.3...v0.5.0
 [0.4.2]: https://github.com/johnmorrisdotca/houseki/compare/v0.4.1...v0.4.2
 [0.3.0]: https://github.com/johnmorrisdotca/houseki/compare/v0.2.1...v0.3.0
