@@ -4,7 +4,7 @@ Revision 1.3 · Deliver a standalone library and family demo. Do not integrate i
 
 ## Starting decisions
 
-One shared package is preferable to four packages: the games share board presentation, colours/materials, input, recording and release work, but preserve independent rules modules. Use the owner-approved Houseki name and `@johnmorrisdotca/houseki` identifier in design/code. The name was confirmed and the owner created [johnmorrisdotca/houseki](https://github.com/johnmorrisdotca/houseki) on 2026-10-05. The local checkout is linked to that repository. npm publishing follows completed implementation and release checks.
+One shared package is preferable to four packages: the games share board presentation, colours/materials, input, recording and release work, but preserve independent rules modules. Use Houseki and the `@johnmorrisdotca/houseki` identifier in design and code (decided 2026-10-05). The [johnmorrisdotca/houseki](https://github.com/johnmorrisdotca/houseki) repository was created that day. The local checkout is linked to that repository. npm publishing follows completed implementation and release checks.
 
 Use original TypeScript implementations, not translated or copied engines. Study the listed gameplay references and the owner's family packages for behaviour/style. Do not import executable reference implementations or published level sets. Existing licences and family copyright notices remain intact where shared assets/scripts are reused.
 

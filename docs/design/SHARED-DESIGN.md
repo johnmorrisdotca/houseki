@@ -139,7 +139,7 @@ Ordinary falling and gravity resolution should use subtle accelerating descent a
 
 ## Shared animation setting
 
-Owner-approved requirement, 2026-10-05: material settling applies to all four games—Falling Triplets, Stone Collapse, Colour Chains and Gem Swap. Enable it by default and expose a shared player-facing Animation On/Off control. For full-board games, apply it to gravity and refill movement; for falling games, also apply it to falling and landing movement.
+Material settling applies to all four games—Falling Triplets, Stone Collapse, Colour Chains and Gem Swap (decided 2026-10-05). Enable it by default and expose a shared player-facing Animation On/Off control. For full-board games, apply it to gravity and refill movement; for falling games, also apply it to falling and landing movement.
 
 Use one presentation option, `animations: boolean`, default `true`, shared by the demo adapters. Persist the user's preference locally across games and reloads. It is not an engine rule, campaign difficulty parameter, replay action or assistance flag. Explicit Off renders authoritative final cells immediately and removes movement, bounce, squash and decorative transition effects without changing input or resolution timing. Respect system reduced-motion preferences even when the setting is On; render final positions with a brief static contact indicator. Provide equivalent English/Japanese labels and keyboard-accessible controls.
 
@@ -148,7 +148,7 @@ Verify default On, explicit Off, cross-game preference persistence, reload, redu
 
 ## Ending variety and visible objective progress
 
-Owner-approved requirement, 2026-10-05: offer a variety of finite objectives and open-ended play where the rules support them. Authored challenges can use score targets, clear counts, chain goals or clearing the board within move/piece limits. Relaxed play is untimed; Arcade offers continuous score play where meaningful. Time-limited variants are optional separately labelled rulesets, not an implicit timer on every numbered level. Advertise only modes implemented by that game. Unsupported objective types require an explicit engine extension and tests before appearing in the menu.
+Offer a variety of finite objectives and open-ended play where the rules support them (decided 2026-10-05). Authored challenges can use score targets, clear counts, chain goals or clearing the board within move/piece limits. Relaxed play is untimed; Arcade offers continuous score play where meaningful. Time-limited variants are optional separately labelled rulesets, not an implicit timer on every numbered level. Advertise only modes implemented by that game. Unsupported objective types require an explicit engine extension and tests before appearing in the menu.
 
 Every measurable finite goal must display its exact target, current value and a labelled progress bar, for example “420 / 1,000 points” or “18 / 30 gems cleared.” Clamp the visual fill to 0–100%, but retain the real numeric value when a score exceeds its goal. Derive progress from authoritative engine state and update it after committed resolution; never substitute cosmetic progress. A chain-depth goal reports best qualifying chain rather than adding unrelated chains together. A clear-board goal reports remaining stones and clears since the authored initial state; replenishing games must use another meaningful goal unless refill is explicitly disabled. Multi-part objectives show separate labelled progress indicators and explain whether all goals are required.
 
@@ -161,7 +161,7 @@ Verification: initial zero progress, partial progress, exact completion, oversho
 
 ## Oversized board access
 
-Owner-approved requirement, 2026-10-05: offer unusually tall or large boards as an optional bonus feature wherever the game supports them. The standalone package and demos unlock these by default. Hosts can optionally lock the feature through a presentation-level availability setting and their own unlock policy; do not require progression, payment, login or a network service in the library. A locked choice explains its host-supplied unlock requirement. Keep existing saves playable or exportable if the host later changes access policy.
+Offer unusually tall or large boards as an optional bonus feature wherever the game supports them (decided 2026-10-05). The standalone package and demos unlock these by default. Hosts can optionally lock the feature through a presentation-level availability setting and their own unlock policy; do not require progression, payment, login or a network service in the library. A locked choice explains its host-supplied unlock requirement. Keep existing saves playable or exportable if the host later changes access policy.
 
 Distinguish extra-wide boards from deep boards and genuinely large two-dimensional maps. Large presets require explicit per-game engine bounds, resource checks and tested rules; do not bypass current validation or claim every game already supports them. Deep boards intentionally scroll, retain position during updates and provide a board overview, keyboard navigation and visible score/objective/tool controls. Wide boards can scale within usable targets or offer navigation when necessary; do not shrink phone controls into unusable targets. Clearly label oversized presets as bonus variants before starting.
 

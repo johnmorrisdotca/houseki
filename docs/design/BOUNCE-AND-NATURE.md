@@ -26,20 +26,20 @@ Resolve input and impact first, rebound second, landing/bond breaking third, att
 
 Verify both directions, walls, occupied cells, rotation bounds, gentle versus slammed placement, deterministic replay, immutable IDs, disabled-mode parity and reduced motion. Add a small playable checkpoint before expanding materials or combinations. Commit compilable, tested increments with honest development status; visual tuning and human difficulty review can follow without holding back working progress.
 
-## Approved naming
+## Package and mode names
 
 | Name | Japanese | Meaning | Fit |
 | --- | --- | --- | --- |
-| Shizen | 自然 | Nature | Approved umbrella for nature mechanics, including magnetic attraction, bounce and floor conditions |
+| Shizen | 自然 | Nature | Umbrella for nature mechanics, including magnetic attraction, bounce and floor conditions |
 | Tenki | 天気 | Weather | Clear fit for rain, lightning and storm modes |
-| Arashi | 嵐 | Storm | Approved intense storm mode: earthquakes, lightning and more frequent disruptions |
+| Arashi | 嵐 | Storm | Intense storm mode: earthquakes, lightning and more frequent disruptions |
 
-Owner-approved on 2026-10-05: Houseki remains the package and gem collection name. Shizen names the broader nature-mode collection; Arashi names its more intense storm mode. Tenki remains an unused alternative. These display names do not create another package or imply implemented support. Preserve stable game IDs and existing saves.
+Houseki is the package and gem collection name (decided 2026-10-05). Shizen names the broader nature-mode collection; Arashi names its more intense storm mode. Tenki remains an unused alternative. These display names do not create another package or imply implemented support. Preserve stable game IDs and existing saves.
 
 
 ## Material settling for ordinary play
 
-Owner-requested presentation requirement, 2026-10-05: all four games use material-settling animation, enabled by default and configurable Off through the shared Animation setting. All falling and gravity-settling pieces should convey a small amount of weight when animation is enabled, even with Shizen and Arashi disabled. This is presentation polish, separate from the optional gameplay rebound.
+All four games use material-settling animation (decided 2026-10-05). It is enabled by default and can be turned off through the shared Animation setting. All falling and gravity-settling pieces should convey a small amount of weight when animation is enabled, even with Shizen and Arashi disabled. This is presentation polish, separate from the optional gameplay rebound.
 
 Animate displacement from the last observed cell to the next observed cell. Use gentle acceleration on descent, then a short deceleration/compression on contact. Start tuning with a 100–180 ms ordinary settlement and a 40–70 ms recovery, within the existing logical resolution window; scale travel duration within a cap rather than making tall drops wait indefinitely. A tiny rebound of approximately 1–2 px, capped at 4% of cell size, and subtle vertical squash are sufficient. Do not add sideways drift or rotation to ordinary settling. Hard drops can use a stronger contact accent while remaining immediate and responsive to input.
 
