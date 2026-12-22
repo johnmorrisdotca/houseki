@@ -41,6 +41,10 @@
     "./magnetic-blocks": {
       "en": "Magnetic Blocks",
       "ja": "磁石ブロック"
+    },
+    "./catalogue": {
+      "en": "Challenge catalogue and tags",
+      "ja": "チャレンジ一覧とタグ"
     }
   }
 }
