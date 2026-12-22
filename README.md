@@ -566,6 +566,20 @@ setInterval(() => {                                  // the page owns the clock;
 }, 50);
 ```
 
+### Find a challenge by kind / 種類でチャレンジを探す
+
+`@johnmorrisdotca/houseki/catalogue` lists all 748 challenges with tags for the game, the pieces, the goal, the difficulty and the rules, and searches them in English or Japanese. It reads every campaign, so it costs about as much to load as the main entry. Falling Triplets challenges are not tagged `no-timer`: their pieces fall as ticks advance.
+
+`@johnmorrisdotca/houseki/catalogue` は、748のチャレンジすべてに、ゲーム、駒、目標、難しさ、ルールのタグを付けた一覧で、日本語でも英語でも探せます。すべてのキャンペーンを読み込むので、読み込みの大きさはメインのエントリーと同じくらいです。三つの宝石のチャレンジは時間がたつと宝石が落ちるので、「時間制限なし」のタグは付きません。
+
+```ts
+import { challengeFacets, findChallenges } from "@johnmorrisdotca/houseki/catalogue";
+
+console.log(findChallenges("磁石パズル").length, findChallenges("no falling clock").length);
+console.log(findChallenges("連鎖", { campaign: "shizen" })[0]!.title.ja);
+console.log(challengeFacets("", { tag: "hard" }).total);
+```
+
 ## API
 
 The [documentation](https://johnmorrisdotca.github.io/houseki/docs/) has paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/houseki/api.html) retains existing export anchors.
@@ -584,6 +598,7 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 | `@johnmorrisdotca/houseki/magnetic-blocks` | Magnetic Blocks: bonded squares, the magnetic floor and its 128 challenges |
 | `@johnmorrisdotca/houseki/tsumiki` | Tsumiki: three shapes on an 8×8 board, 64 challenges, three lessons, a Daily and saves |
 | `@johnmorrisdotca/houseki/nature` | The deterministic attraction, rebound and environment utilities |
+| `@johnmorrisdotca/houseki/catalogue` | All 748 challenges with tags by kind, and `findChallenges` and `challengeFacets` in English and Japanese |
 
 ### The calls to learn first
 
