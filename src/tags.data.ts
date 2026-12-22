@@ -94,7 +94,7 @@ export const tagRows: Readonly<Record<TagId, TagDefinition>> = {
     reading: "ほうせき",
     search: { en: ["gem", "gems", "jewel", "stone", "stones"], ja: ["石", "いし", "ジェム"] },
   },
-  blocks: { en: "Blocks", ja: "ブロック", reading: "ぶろっく", search: { en: ["block"], ja: ["四角い形"] } },
+  blocks: { en: "Blocks", ja: "ブロック", reading: "ぶろっく", search: { en: ["block"], ja: ["ブロックゲーム"] } },
   "chain-reaction": {
     en: "Chain reaction",
     ja: "連鎖",
@@ -152,9 +152,9 @@ export const tagRows: Readonly<Record<TagId, TagDefinition>> = {
   },
   "shaped-board": {
     en: "Shaped board",
-    ja: "形のある盤",
-    reading: "かたちのあるばん",
-    search: { en: ["silhouette", "irregular board"], ja: ["変形盤", "へんけいばん"] },
+    ja: "変わった形の盤",
+    reading: "かわったかたちのばん",
+    search: { en: ["silhouette", "irregular board"], ja: ["変わった形", "かわったかたち"] },
   },
   easy: {
     en: "Easy",
