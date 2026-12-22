@@ -1,6 +1,6 @@
 # Matching games: design pack
 
-Design revision: 1.1 · 2026-10-06 · Owner: John Morris
+Design revision: 1.1 · 2026-10-06 · Maintained by the owner
 
 This pack specifies five original matching games for a standalone open-source library. It is a design and implementation contract, not a claim that the games have been built or their feel has been approved. Itsutsu integration is deferred to the site's maintainer. Do not edit Itsutsu while implementing this pack.
 
@@ -44,7 +44,7 @@ Use the current owner-maintained [Kyuubu contribution rules](https://github.com/
 
 At release, use the same API documentation, screenshots, badges, MIT licensing, keywords and community-file checks as the established packages. Original source, original layouts and owner-approved original or verified CC0/public-domain assets only. Do not port another game's source or reuse its artwork, music, characters or level collections.
 
-Project text and authorship metadata belong to John Morris.
+Project text and authorship metadata belong to the owner.
 
 ## Design verification record
 
