@@ -28,7 +28,7 @@ The [reusable template](GAME-DESIGN-TEMPLATE.md) is for future games. The [visua
 
 ## Scope and naming
 
-Owner-approved library name: **Houseki / 宝石**, with package identifier `@johnmorrisdotca/houseki` (confirmed 2026-10-05). The owner created [johnmorrisdotca/houseki](https://github.com/johnmorrisdotca/houseki) on 2026-10-05. The isolated implementation checkout is linked to this repository. The npm package is published; released versions and changes are recorded in the changelog. Changing the package name must not change game IDs or save semantics.
+The library is **Houseki / 宝石**, with package identifier `@johnmorrisdotca/houseki` (decided 2026-10-05). The [johnmorrisdotca/houseki](https://github.com/johnmorrisdotca/houseki) repository was created that day. The isolated implementation checkout is linked to this repository. The npm package is published; released versions and changes are recorded in the changelog. Changing the package name must not change game IDs or save semantics.
 
 Game IDs: `falling-triplets`, `stone-collapse`, `colour-chains`, `gem-swap`, `magnetic-blocks`. Public game names are the English names above, with Japanese copy supplied in the shared design. Release one finished game first; expose the others only after each independently passes its release gates. Keep incomplete entry points out of published exports.
 

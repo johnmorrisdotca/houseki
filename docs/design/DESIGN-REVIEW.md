@@ -36,7 +36,7 @@ The linked screenshots are refreshed review captures, not archived images of the
 
 Verify corrected source and UI, full Arcade and Daily clocks, challenge content and lessons, real phase playback, input scheduler, authoritative saves/replays, strict validation, packed consumer imports, API documentation and presentation. Run the tests independently when results are missing or failures occur. Update this file with exact completed checks and unresolved defects. Physical phone playtesting, fluent Japanese review and human feel approval remain separate pending evidence; browser emulation cannot fulfil them.
 
-The owner authorized all four implementations on 2026-10-05, using bounded milestones. After the first rules/timing corrections pass independent review, the second implementation starts with the revised designs. Later first-game features continue through their own gates. Its initial deliverable is Stone Collapse's real selection/confirmation, compression, mask gravity and honest ending, with independent fixtures and responsive controls.
+Implementation covers all four games in bounded milestones (decided 2026-10-05). After the first rules/timing corrections pass independent review, the second implementation starts with the revised designs. Later first-game features continue through their own gates. Stone Collapse begins with real selection/confirmation, compression, mask gravity and honest ending, with independent fixtures and responsive controls.
 
 ## Milestone process correction
 
@@ -52,11 +52,11 @@ The corrected Falling Triplets foundation passes 14 package tests and TypeScript
 
 ### Campaign policy correction
 
-The owner clarified that campaigns need intentional complete counts, including existing 200/256 patterns, rather than a mandatory 100. The initial 30-board specification was chosen without examining the existing grader. Revision 1.3 now documents original generation, independent witnesses, deduplication, player-facing measures, deterministic grading before numbering, stable IDs and tested easy-to-hard order. Existing Tsunagi and Mahjong patterns were read directly from the active site's source without modifying it.
+Campaigns have deliberately sized, complete sets, with existing patterns of 200 and 256 boards. A 100-board count is optional. The initial 30-board specification predated review of the existing grader. Revision 1.3 now documents original generation, independent witnesses, deduplication, player-facing measures, deterministic grading before numbering, stable IDs and tested easy-to-hard order. Existing Tsunagi and Mahjong patterns were read directly from the active site's source without modifying it.
 
 ### Incremental PR and portable CI verification
 
-The owner requested a first playable increment. Draft PR #1 contains reviewed Falling Triplets, Colour Chains core and Stone Collapse modes/persistence. The first hosted checks exposed a test fixture referenced from the development workspace instead of the repository. That reference was corrected to the committed design fixtures. A clean archive of commit 88edffd now passes all 50 tests and site generation. All four designs and the reusable template include a clean-checkout portability gate. Live Chromium also passed the first demo's cycle/place/restart and API page smoke check. Campaigns, refined players and remaining modes are still pending.
+Draft PR #1 is the first playable increment. It contains reviewed Falling Triplets, Colour Chains core and Stone Collapse modes/persistence. The first hosted checks exposed a test fixture referenced from the development workspace instead of the repository. That reference was corrected to the committed design fixtures. A clean archive of commit 88edffd now passes all 50 tests and site generation. All four designs and the reusable template include a clean-checkout portability gate. Live Chromium also passed the first demo's cycle/place/restart and API page smoke check. Campaigns, refined players and remaining modes are still pending.
 
 ## Stored-tool addition
 
