@@ -4,6 +4,10 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+### Fixed
+
+- The stones waiting above the board show their colours. A highlight ring covered the small stones and they looked blank. 盤の上で待っている小さい石にも色が見えるようになりました。強調の輪が石を覆い、白く見えていました。
+
 ## [0.6.1] - 2026-12-24
 
 ### Added
