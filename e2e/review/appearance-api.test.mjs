@@ -1,6 +1,6 @@
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { ORIGIN, serve } from "../demo.mjs";
+import { ORIGIN, openMenu, serve, setLanguage } from "../demo.mjs";
 
 const screenshotDir = resolve(process.env.HOUSEKI_SCREENSHOT_DIR ?? "test-output");
 await mkdir(screenshotDir, { recursive: true });
@@ -14,7 +14,10 @@ test("piece appearance, saved preferences and API links", async ({ browser }) =>
   await serve(page);
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("requestfailed", (request) => errors.push(request.url()));
+  page.on("requestfailed", (request) => {
+    // The preview in "Put it in your page" drops what it was still asking for when it is replaced.
+    if (request.frame() === page.mainFrame()) errors.push(request.url());
+  });
   for (const [path, game] of [
     ["index.html", "falling-triplets"],
     ["chains.html", "colour-chains"],
@@ -29,6 +32,7 @@ test("piece appearance, saved preferences and API links", async ({ browser }) =>
     assert.equal(await page.locator("button[data-cloth]").count(), 5);
     assert.equal(await page.locator("#pieces").count(), 1);
     for (const colour of ["green", "blue", "red", "black", "wood"]) {
+      if (!(await page.locator(`button[data-cloth="${colour}"]`).isVisible())) await openMenu(page);
       await page.locator(`button[data-cloth="${colour}"]`).click();
       assert.equal(await page.locator("html").getAttribute("data-cloth"), colour);
       assert.equal(await page.locator(`button[data-cloth="${colour}"]`).getAttribute("aria-checked"), "true");
@@ -42,7 +46,7 @@ test("piece appearance, saved preferences and API links", async ({ browser }) =>
     assert.equal(before.height, after.height);
     for (const width of [360, 390, 828, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.locator('[data-lang="en"]').click();
+      await setLanguage(page, "en");
       const english = await board.boundingBox();
       const enDebug = await page.evaluate(() => ({
         scrollY: window.scrollY,
@@ -59,7 +63,7 @@ test("piece appearance, saved preferences and API links", async ({ browser }) =>
           h: element.getBoundingClientRect().height,
         })),
       }));
-      await page.locator('[data-lang="ja"]').click();
+      await setLanguage(page, "ja");
       const japanese = await board.boundingBox();
       const jaDebug = await page.evaluate(() => ({
         scrollY: window.scrollY,
@@ -85,7 +89,7 @@ test("piece appearance, saved preferences and API links", async ({ browser }) =>
       );
     }
     await page.setViewportSize({ width: 1024, height: 900 });
-    await page.locator('[data-lang="en"]').click();
+    await setLanguage(page, "en");
     await page.reload();
     assert.equal(await page.locator("html").getAttribute("data-cloth"), "wood");
     assert.equal(await page.locator("#pieces").inputValue(), "flat");

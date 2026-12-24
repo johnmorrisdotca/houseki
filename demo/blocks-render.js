@@ -8,18 +8,17 @@ import { t } from "./blocks-words.js";
 import { difficultyText } from "./campaigns.js";
 import { applyAction, blockCells, levelManifest } from "./dist/magnetic-blocks.js";
 import { updateEnding } from "./ending.js";
+import { gemWord } from "./option-words.js";
 
 function symbol(gem) {
   return symbols[gem.colour] ?? "◆";
 }
 function gemMarkup(gem, classes = "") {
   const target = s.game?.settings.goal?.kind === "clear-targets" && s.game.settings.goal.targetIds.includes(gem.id);
-  const colourLabel =
-    { red: "red", blue: "blue", green: "green", gold: "gold", purple: "purple", teal: "teal" }[gem.colour] ?? "gem";
   const overlay = classes.includes("destination-ghost")
     ? ' style="position:absolute;inset:6%;pointer-events:none"'
     : "";
-  return `<span class="gem ${gem.colour} ${target ? "goal-target" : ""} ${classes}"${overlay}${gem.id !== undefined ? ` data-id="${gem.id}"` : ""} role="img" aria-label="${colourLabel} gem${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}">${symbol(gem)}</span>`;
+  return `<span class="gem ${gem.colour} ${target ? "goal-target" : ""} ${classes}"${overlay}${gem.id !== undefined ? ` data-id="${gem.id}"` : ""} role="img" aria-label="${s.lang === "en" ? `${gem.colour} gem` : `${gemWord(gem.colour, s.lang)}の宝石`}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}">${symbol(gem)}</span>`;
 }
 function previewDrop() {
   if (s.game.phase !== "falling" || !s.game.active) return null;
@@ -263,9 +262,9 @@ export function renderHud(force = false) {
   $("#elapsed").textContent = time;
   for (const option of $("#preset").options)
     if (["extraWide", "deep", "large"].includes(option.value)) {
+      const locked = s.lang === "en" ? " · Locked" : " · 使えません";
       option.disabled = capOversized;
-      option.textContent = `${option.dataset.base ?? option.textContent.replace(/ · Locked$/, "")}${capOversized ? " · Locked" : ""}`;
-      option.dataset.base ??= option.textContent.replace(/ · Locked$/, "");
+      if (capOversized && !option.textContent.endsWith(locked)) option.textContent += locked;
     }
 }
 export function render(force = false) {

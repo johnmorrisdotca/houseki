@@ -7,9 +7,10 @@
   <link rel="stylesheet" href="blocks.css">
   <link rel="stylesheet" href="ending.css">
 </head>
-<body>
+<body data-game="blocks">
 <main>
   <!--family:header-->
+  <!--frame:header-->
   <!--family:pages-->
   <div class="layout blocks-layout">
     <aside>
@@ -65,6 +66,13 @@
     </section>
   </div>
   <!--family:unreviewed-->
+  <section class="fam-panel card" aria-labelledby="put-title">
+    <h2 id="put-title">Put it in your page</h2>
+    <p id="put-text">Choose a game, then copy the code for your page.</p>
+    <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="iframe" sizes="320 480 640" size="480" open-href="embed.html" docs-href="docs/"></kazoku-embed-panel>
+  </section>
+  <script type="module" src="embed-panel.js"></script>
+  <!--frame:credits-->
   <!--family:footer-->
 </main>
 <!--family:scripts blocks.js-->

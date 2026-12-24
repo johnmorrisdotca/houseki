@@ -2,6 +2,7 @@
 import { positions, settle } from "./animation.js";
 import { refreshAppearanceLanguage } from "./appearance.js";
 import { updateEnding } from "./ending.js";
+import { gemWord } from "./option-words.js";
 import { newGame } from "./tools-game.js";
 import { $, powers, s, symbols } from "./tools-state.js";
 import { text } from "./tools-words.js";
@@ -14,7 +15,16 @@ export function render() {
   document.querySelectorAll("[data-i]").forEach((e) => {
     e.textContent = t[e.dataset.i];
   });
-  $("#title").textContent = s.state.game === "gem-swap" ? "Gem Swap" : "Stone Collapse";
+  $("#title").textContent =
+    s.state.game === "gem-swap"
+      ? s.lang === "en"
+        ? "Gem Swap"
+        : "ジェムスワップ"
+      : s.lang === "en"
+        ? "Stone Collapse"
+        : "ストーンコラプス";
+  $("#lesson").options[0].textContent = s.lang === "en" ? "No lesson" : "レッスンなし";
+  $("#level").options[0].textContent = s.lang === "en" ? "Free play" : "自由に遊ぶ";
   $("#score").textContent = s.state.score;
   $("#moves").textContent = s.state.moves;
   $("#instructions").textContent = s.state.game === "gem-swap" ? t.swap : t.collapse;
@@ -68,7 +78,7 @@ export function render() {
     button.setAttribute("aria-disabled", String(!gem || s.state.phase !== "ready"));
     button.setAttribute(
       "aria-label",
-      `${portal ? `${t["black-hole"]}, ${s.state.blackHole.capacityRemaining} ${t.charges}` : gem ? `${gem.colour}${gem.kind ? ` ${gem.kind}` : ""}` : "Empty"}, ${Math.floor(cell / width) + 1}, ${(cell % width) + 1}${preview.has(cell) ? ` · ${t.preview}` : ""}`,
+      `${portal ? `${t["black-hole"]}, ${s.state.blackHole.capacityRemaining} ${t.charges}` : gem ? `${gemWord(gem.colour, s.lang)}${gem.kind ? ` ${gemWord(gem.kind, s.lang)}` : ""}` : s.lang === "en" ? "Empty" : "空き"}, ${Math.floor(cell / width) + 1}, ${(cell % width) + 1}${preview.has(cell) ? ` · ${t.preview}` : ""}`,
     );
   });
   settle(grid, previous);
@@ -162,7 +172,7 @@ export function render() {
   $("#objectives").innerHTML = goals
     .map(
       (goal) =>
-        `<p>${labels[goal.kind] ?? goal.kind}${goal.colour ? ` · ${goal.colour}` : ""}: ${goal.current} / ${goal.target}</p><progress aria-label="${labels[goal.kind] ?? goal.kind}" max="${goal.target || 1}" value="${Math.min(goal.current, goal.target)}"></progress>`,
+        `<p>${labels[goal.kind] ?? goal.kind}${goal.colour ? ` · ${gemWord(goal.colour, s.lang)}` : ""}: ${goal.current} / ${goal.target}</p><progress aria-label="${labels[goal.kind] ?? goal.kind}" max="${goal.target || 1}" value="${Math.min(goal.current, goal.target)}"></progress>`,
     )
     .join("");
   const remainingMoves =

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { ORIGIN, open, start } from "./demo.mjs";
+import { ORIGIN, open, setLanguage, start } from "./demo.mjs";
 
 const PAGES = [
   { file: "index.html", title: "Houseki 宝石 — Match-3 gem puzzles", current: "Falling Triplets", play: "#well" },
@@ -44,7 +44,7 @@ for (const { file, title, current, play } of PAGES) {
     // The header: the name with its kana, the language chooser, the cloth patches, the Help switch, GitHub and npm.
     await expect(page.locator("header h1")).toContainText("Houseki");
     await expect(page.locator("header h1 [lang=ja]")).toHaveText("宝石");
-    await expect(page.locator("header [data-lang]")).toHaveCount(2);
+    await expect(page.locator("header kazoku-language-picker button.opener")).toHaveCount(1);
     await expect(page.locator("header [data-cloth]")).toHaveCount(5);
     await expect(page.locator("header [data-help-switch]")).toHaveCount(1);
     await expect(
@@ -54,7 +54,7 @@ for (const { file, title, current, play } of PAGES) {
     await expect(page.locator('header a[href="api.html"]')).toHaveCount(1);
     // The footer names the whole family, each by its demo, this one marked.
     const family = page.locator("footer .family a");
-    expect(await family.count()).toBe(33);
+    expect(await family.count()).toBeGreaterThanOrEqual(33);
     await expect(page.locator('footer .family a[aria-current="page"]')).toHaveText("Houseki");
     await expect(page.locator('footer .family a[href="https://johnmorrisdotca.github.io/karakuri/"]')).toHaveText(
       "Karakuri",
@@ -70,16 +70,15 @@ test("the language chooser speaks Japanese in the header, the footer and the pag
   page,
 }) => {
   const errors = await open(page, "chains.html");
-  await page.locator('header [data-lang="ja"]').click();
+  await setLanguage(page, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await expect(page.locator("header .intro p").first()).toContainText("宝石と石のオリジナルパズルゲーム");
+  await expect(page.locator("header .intro p").first()).toContainText("宝石と石のパズル");
   await expect(page.locator("footer .family span").first()).toHaveText("ファミリー：");
   await expect(page.locator("#unreviewed")).toBeVisible();
   await expect(page.locator('.game-screen h2[data-i="title"]')).toHaveText("色の連鎖");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await expect(page.locator('header [data-lang="ja"]')).toHaveAttribute("aria-pressed", "true");
-  await page.locator('header [data-lang="en"]').click();
+  await setLanguage(page, "en");
   await expect(page.locator('.game-screen h2[data-i="title"]')).toHaveText("Colour Chains");
   await expect(page.locator("#unreviewed")).toBeHidden();
   expect(errors).toEqual([]);

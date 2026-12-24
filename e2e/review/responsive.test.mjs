@@ -28,7 +28,10 @@ test("board and control layout at five viewport sizes", async ({ browser }) => {
       await serve(page);
       const errors = [];
       page.on("pageerror", (error) => errors.push(String(error)));
-      page.on("requestfailed", (request) => errors.push(request.url()));
+      page.on("requestfailed", (request) => {
+        // The preview in "Put it in your page" drops what it was still asking for when it is replaced.
+        if (request.frame() === page.mainFrame()) errors.push(request.url());
+      });
       await page.goto(`${url}/${path}`);
       if (path === "tools.html") await page.locator("#game").selectOption(game);
       await page.locator(".game-screen .gem:not(.ghost)").first().waitFor();

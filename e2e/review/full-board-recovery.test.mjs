@@ -8,7 +8,10 @@ test("full-board recovery, progression and available controls", async ({ browser
   await serve(page);
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("requestfailed", (request) => errors.push(`Failed resource: ${request.url()}`));
+  page.on("requestfailed", (request) => {
+    // The preview in "Put it in your page" drops what it was still asking for when it is replaced.
+    if (request.frame() === page.mainFrame()) errors.push(`Failed resource: ${request.url()}`);
+  });
   await page.goto(`${url}/tools.html`);
   await page.waitForSelector("#grid .full-cell");
   await page.evaluate(() => localStorage.clear());

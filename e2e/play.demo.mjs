@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "@playwright/test";
 
-import { ORIGIN, start } from "./demo.mjs";
+import { ORIGIN, setLanguage, start } from "./demo.mjs";
 
 test("Colour Chains turns the pair by keyboard, places it by keypad, and starts in every mode", async ({ page }) => {
   const errors = await start(page);
@@ -160,10 +160,13 @@ test("both full-board games: stored tools preview, cancel without cost, spend, u
     const box = await page.locator("#grid").boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= page.viewportSize().width);
     assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".gem")).userSelect), "none");
-    assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector("aside p")).userSelect), "none");
-    await page.locator('[data-lang="ja"]').click();
+    assert.notEqual(
+      await page.evaluate(() => getComputedStyle(document.querySelector("aside > p")).userSelect),
+      "none",
+    );
+    await setLanguage(page, "ja");
     assert.equal(await page.locator("#tools-title").textContent(), "道具箱");
-    await page.locator('[data-lang="en"]').click();
+    await setLanguage(page, "en");
   }
   await page.locator("#animations").uncheck();
   await page.reload();

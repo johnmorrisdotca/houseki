@@ -6,10 +6,11 @@ import { $, s, symbols } from "./demo-state.js";
 import { words } from "./demo-words.js";
 import { landingY, levelManifest, tutorialManifest } from "./dist/falling-triplets.js";
 import { updateEnding } from "./ending.js";
+import { gemWord } from "./option-words.js";
 
 function gemMarkup(gem, extra = "") {
   const target = s.game?.settings.goal === "targets" && s.game.settings.targetIds?.includes(gem.id);
-  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${target ? "goal-target" : ""} ${extra}" role="img" aria-label="${gem.colour}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}">${symbols[gem.colour]}</span>`;
+  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${target ? "goal-target" : ""} ${extra}" role="img" aria-label="${gemWord(gem.colour, s.lang)}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}">${symbols[gem.colour]}</span>`;
 }
 export function render() {
   refreshAppearanceLanguage(s.lang);
@@ -101,7 +102,7 @@ export function render() {
   $("#next").innerHTML = s.game.next
     .map(
       (piece) =>
-        `<div class="next-piece" role="img" aria-label="${t.next}: ${piece.join(", ")}">${piece.map((colour) => gemMarkup({ colour })).join("")}</div>`,
+        `<div class="next-piece" role="img" aria-label="${t.next}: ${piece.map((colour) => gemWord(colour, s.lang)).join(", ")}">${piece.map((colour) => gemMarkup({ colour })).join("")}</div>`,
     )
     .join("");
   let status =

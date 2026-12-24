@@ -1,4 +1,5 @@
 import { words } from "./family-appearance.js";
+import { saySettings } from "./option-words.js";
 
 let lastLanguage = "";
 export function preferredLanguage(fallback = "en") {
@@ -33,6 +34,7 @@ export function refreshAppearanceLanguage(lang) {
       option.textContent = labels[index];
     });
   }
+  saySettings(lang);
   if (lastLanguage !== lang) {
     lastLanguage = lang;
     try {

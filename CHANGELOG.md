@@ -4,6 +4,22 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-24
+
+### Added
+
+- An embed page, `embed.html`, shows one game in an iframe, and the demo's "Put it in your page" writes the code for it. 埋め込みページを追加し、デモの「自分のページに入れる」でコードをコピーできるようになりました。
+- Guides for a CDN script tag, an iframe, Vite and webpack, and TypeScript and Node, with examples that `pnpm test:usage` runs against the packed package. CDN、iframe、Vite と webpack、TypeScript と Node のガイドを追加しました。
+
+### Changed
+
+- The demo takes the family's header, credits and stylesheet from kazoku-ui. デモのヘッダー、クレジット、スタイルシートを kazoku-ui のものにしました。
+- The two floor rules of Magnetic Blocks have one Japanese name each, 「穏やか」 (Calm) and 「引き寄せ」 (Pull), in the levels, the lessons and the page. 磁石ブロックの床のルールの名前を、「穏やか」と「引き寄せ」にそろえました。
+
+### Fixed
+
+- On the Japanese pages, every choice in the settings, the gem colours and the labels read aloud are in Japanese. 日本語のページで、設定の選択肢、宝石の色、読み上げの言葉が、すべて日本語になりました。
+
 ## [0.6.0] - 2026-12-22
 
 ### Added
@@ -152,7 +168,8 @@ Nothing that was exported has changed. The README is the family's one layout, in
 - An experimental Magnetic Blocks engine with bonded squares, magnetic floor schedules, a Floor Switch and impact drops.
 - Typed entry points, a generated API reference, an MIT licence and reproducible package checks.
 
-[Unreleased]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/johnmorrisdotca/houseki/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/johnmorrisdotca/houseki/compare/v0.4.3...v0.5.0
 [0.4.2]: https://github.com/johnmorrisdotca/houseki/compare/v0.4.1...v0.4.2

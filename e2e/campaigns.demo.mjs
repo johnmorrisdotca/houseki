@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import * as chains from "../dist/colour-chains.js";
 import * as blocks from "../dist/magnetic-blocks.js";
-import { ORIGIN, start } from "./demo.mjs";
+import { ORIGIN, setLanguage, start } from "./demo.mjs";
 
 async function snapshot(page, entry) {
   return page.evaluate(async (entry) => {
@@ -70,10 +70,10 @@ for (const campaign of ["shizen", "arashi"])
     await page.screenshot({ path: testInfo.outputPath(`${campaign}-campaign.png`), fullPage: true });
     await page.evaluate(() => window.scrollTo(0, 0));
     const english = await page.locator("#well").boundingBox();
-    await page.locator('[data-lang="ja"]').click();
+    await setLanguage(page, "ja");
     const japanese = await page.locator("#well").boundingBox();
     expect(japanese).toEqual(english);
-    await page.locator('[data-lang="en"]').click();
+    await setLanguage(page, "en");
     await playChains(page, level);
     await expect(page.locator("#ending-title")).toHaveText("Level complete");
     await expect(page.locator(".controls [data-action]:enabled:visible")).toHaveCount(0);

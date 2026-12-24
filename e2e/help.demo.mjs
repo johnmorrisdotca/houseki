@@ -1,7 +1,7 @@
-// The Help switch in the family header: see the top of scripts/family-template.mjs.
+// The Help switch in the family header's Menu.
 import { expect, test } from "@playwright/test";
 
-import { open } from "./demo.mjs";
+import { open, openMenu, setLanguage } from "./demo.mjs";
 
 // Off, the page is as it was; on, every option row says in one line what it does, in the page's language, and every control in it has hover words.
 for (const file of ["index.html", "chains.html", "tools.html", "blocks.html", "tsumiki.html"]) {
@@ -16,6 +16,7 @@ for (const file of ["index.html", "chains.html", "tools.html", "blocks.html", "t
     await expect(lines.first()).toBeHidden();
     const surface = page.locator(".game-screen").first();
     const before = await surface.boundingBox();
+    await openMenu(page);
     await page.locator("[data-help-switch]").click();
     await expect(page.locator("html")).toHaveAttribute("data-help", "on");
     for (const row of await rows.all()) {
@@ -41,10 +42,11 @@ for (const file of ["index.html", "chains.html", "tools.html", "blocks.html", "t
     // The play area keeps its width (to a fraction of a pixel); the lines sit in the settings beside or above it.
     expect(Math.abs(after.width - before.width)).toBeLessThan(0.5);
     const english = await lines.first().textContent();
-    await page.locator('header [data-lang="ja"]').click();
+    await setLanguage(page, "ja");
     await expect(lines.first()).not.toHaveText(english);
     await page.reload();
     await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
+    await openMenu(page);
     await page.locator("[data-help-switch]").click();
     await expect(lines.first()).toBeHidden();
     expect(errors).toEqual([]);

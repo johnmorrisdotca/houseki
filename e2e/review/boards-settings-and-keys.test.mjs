@@ -11,7 +11,10 @@ const open = async (browser, path, lang = "en", viewport = { width: 1280, height
   await serve(page);
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("requestfailed", (request) => errors.push(request.url()));
+  page.on("requestfailed", (request) => {
+    // The preview in "Put it in your page" drops what it was still asking for when it is replaced.
+    if (request.frame() === page.mainFrame()) errors.push(request.url());
+  });
   await page.goto(`${ORIGIN}/${path}?lang=${lang}`);
   await page.evaluate(() => localStorage.clear());
   await page.reload();
