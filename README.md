@@ -239,6 +239,18 @@ Gem Swap boards in React, Vue, Svelte and Angular are in [frameworks.md](docs/gu
 
 React、Vue、Svelte、Angular のジェムスワップの盤は次のガイドにあります：[日本語版](docs/guides/ja/frameworks.md)。
 
+A game can also sit in any page as an iframe, with nothing to install:
+
+何もインストールせずに、ゲームを iframe でページに置くこともできます。
+
+```html
+<iframe src="https://johnmorrisdotca.github.io/houseki/embed.html?game=gem-swap&amp;lang=en" title="Houseki" width="480" height="775" loading="lazy" style="border: 0; max-width: 100%"></iframe>
+```
+
+A [script tag from a CDN](docs/guides/html-and-cdn.md), an [iframe](docs/guides/embed-in-an-iframe.md), [Vite and webpack](docs/guides/bundlers.md) and [TypeScript and Node](docs/guides/typescript-and-node.md) each have a guide, with code that `pnpm test:usage` runs.
+
+[CDN のスクリプトタグ](docs/guides/ja/html-and-cdn.md)、[iframe](docs/guides/ja/embed-in-an-iframe.md)、[Vite と webpack](docs/guides/ja/bundlers.md)、[TypeScript と Node](docs/guides/ja/typescript-and-node.md)には、それぞれガイドがあり、コードは `pnpm test:usage` で実行して確かめています。
+
 ## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
@@ -425,6 +437,10 @@ A bot, Stone Collapse and a page played with the keyboard are in [more-examples.
 | [additional-campaigns](docs/guides/additional-campaigns.md) · [日本語](docs/guides/ja/additional-campaigns.md) | Magnetic Blocks, Shizen and Arashi<br>磁石ブロック、自然、嵐 |
 | [saving-replays](docs/guides/saving-replays.md) · [日本語](docs/guides/ja/saving-replays.md) | Save and replay a game<br>ゲームの保存と再生 |
 | [host-ui](docs/guides/host-ui.md) · [日本語](docs/guides/ja/host-ui.md) | Build a host UI<br>画面を作る |
+| [html-and-cdn](docs/guides/html-and-cdn.md) · [日本語](docs/guides/ja/html-and-cdn.md) | A script tag from a CDN<br>CDN のスクリプトタグ |
+| [embed-in-an-iframe](docs/guides/embed-in-an-iframe.md) · [日本語](docs/guides/ja/embed-in-an-iframe.md) | Embed in an iframe<br>iframe で埋め込む |
+| [bundlers](docs/guides/bundlers.md) · [日本語](docs/guides/ja/bundlers.md) | Vite and webpack<br>Vite と webpack |
+| [typescript-and-node](docs/guides/typescript-and-node.md) · [日本語](docs/guides/ja/typescript-and-node.md) | TypeScript and Node<br>TypeScript と Node |
 | [frameworks](docs/guides/frameworks.md) · [日本語](docs/guides/ja/frameworks.md) | React, Vue, Svelte and Angular<br>React、Vue、Svelte、Angular |
 | [more-examples](docs/guides/more-examples.md) · [日本語](docs/guides/ja/more-examples.md) | A bot, Stone Collapse and a keyboard page<br>ボット、ストーンコラプス、キーボード操作のページ |
 | [reference](docs/guides/reference.md) · [日本語](docs/guides/ja/reference.md) | Entry points, calls, theming and limits<br>エントリーポイント、呼び出し、見た目、制限 |
@@ -493,6 +509,8 @@ Physical-device feel testing, a fluent Japanese review and human difficulty revi
 The [architecture guide](docs/guides/architecture.md) preserves the complete source tree and design explanation. Each native engine keeps its own types, immutable transitions, content and replay boundary.
 
 [構成ガイド](docs/guides/ja/architecture.md)には、ソースの全体の一覧と設計の説明を残しています。型、状態を書き換えない切り替え、内容、再生の扱いは、エンジンごとに分かれています。
+
+<a name="the-name"></a>
 
 ## The name / 名前
 
@@ -662,6 +680,10 @@ Houseki は、同じサイトのために作られた 49 個のパッケージ�
 Biome checks formatting and lint, and TypeScript checks types in strict mode. Vitest measures V8 coverage of the built engines. Playwright checks browser interactions, compares screenshots for all six games, and runs axe on the demo and documentation entry pages.
 
 Biome で書式とコードを検査し、TypeScript の厳格モードで型を検査します。Vitest でビルド済みエンジンの V8 カバレッジを測定します。Playwright でブラウザー操作と6ゲームの画面を確認し、デモとドキュメントの入口を axe で検査します。
+
+`pnpm test:usage` packs the package as npm would and runs every example in `examples/`: a script tag, an iframe, Node, TypeScript, Vite, webpack, React, Vue, Svelte and Angular.
+
+`pnpm test:usage` は、npm に公開するときと同じようにパッケージをまとめて、`examples/` のすべての例（スクリプトタグ、iframe、Node、TypeScript、Vite、webpack、React、Vue、Svelte、Angular）を実行します。
 
 The commands, and how to update the screenshot baselines, are in [development.md](docs/guides/development.md).
 

@@ -4,6 +4,15 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+### Added
+
+- An embed page, `embed.html`, shows one game in an iframe, and the demo's "Put it in your page" writes the code for it. 埋め込みページを追加し、デモの「自分のページに入れる」でコードをコピーできるようになりました。
+- Guides for a CDN script tag, an iframe, Vite and webpack, and TypeScript and Node, with examples that `pnpm test:usage` runs against the packed package. CDN、iframe、Vite と webpack、TypeScript と Node のガイドを追加しました。
+
+### Changed
+
+- The demo takes the family's header, credits and stylesheet from kazoku-ui. デモのヘッダー、クレジット、スタイルシートを kazoku-ui のものにしました。
+
 ## [0.6.0] - 2026-12-22
 
 ### Added
