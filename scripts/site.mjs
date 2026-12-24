@@ -1,10 +1,9 @@
 // Builds the static demo for GitHub Pages into ./site: each page of the demo, made from its markup in demo/ and the
 // family's shared head, header, footer and language chooser, with the family's stylesheet, Houseki's own, the page's
 // script and the compiled library beside it, and the API reference made from the source.
-import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-import { PAGES } from "../demo/words.js";
-import { API_CSS, apiOf, apiPage } from "./api.mjs";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_SCRIPT,
   FAMILY_WORDS,
@@ -12,7 +11,9 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { PAGES } from "../demo/words.js";
+import { API_CSS, apiOf, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "houseki";
@@ -67,7 +68,8 @@ function render(key) {
       .replace("<!--family:footer-->", familyFooter({ id }))
       .replace(
         /<!--family:scripts ([\w.-]+)-->/,
-        (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="${script}"></script>`,
+        (_, script) =>
+          `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>\n<script type="module" src="${script}"></script>`,
       ),
   );
 }
@@ -75,11 +77,14 @@ function render(key) {
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
-// Houseki's light text contrast, carried into the documentation by the site builder.
-appendFileSync(
+// The family's stylesheet, with Houseki's darker light-theme text, which the documentation carries too.
+writeFileSync(
   "site/family.css",
-  `\n@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --muted: #656962; } }
-:root[data-theme="light"] { --muted: #656962; }\n`,
+  `${readFileSync(familyCssPath(), "utf8").trimEnd()}
+
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --muted: #656962; } }
+:root[data-theme="light"] { --muted: #656962; }
+`,
 );
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync("site/family-appearance.js", `export const words=${JSON.stringify(FAMILY_WORDS)};`);
