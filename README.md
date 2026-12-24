@@ -618,8 +618,8 @@ Houseki は、同じサイトのために作られた 49 個のパッケージ�
 
 **Geography & data / 地理とデータ**
 
-- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): postal addresses of seven countries.
-  7か国の住所。
+- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): address parsing and formatting.
+  住所の解析と整形。
 - [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
   世界と各地域の地図。
 - [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computer, phone and console drawings.
@@ -697,9 +697,9 @@ Ideas, bug reports and pull requests are welcome in the [issues](https://github.
 
 ## Changes / 変更
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds tags to all 748 challenges, searched through the new `catalogue` entry, and puts this README in two languages.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md).
 
-すべてのリリースは [CHANGELOG.md](./CHANGELOG.md) に記録しています。最新のリリース 0.6.0 では、748のチャレンジすべてにタグを付けて新しい `catalogue` エントリーで探せるようにし、この README を英語と日本語にしました。
+すべてのリリースは [CHANGELOG.md](./CHANGELOG.md) に記録しています。
 
 ## Licence / ライセンス
 
