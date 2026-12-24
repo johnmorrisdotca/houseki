@@ -31,9 +31,14 @@
 }
 
 .hidden-row .gem {
-  width: calc(var(--cell) * 0.36);
-  height: calc(var(--cell) * 0.36);
-  font-size: calc(var(--cell) * 0.2);
+  width: calc(var(--cell) * 0.38);
+  height: calc(var(--cell) * 0.38);
+  border-width: 1px;
+  font-size: calc(var(--cell) * 0.22);
+}
+.hidden-row .gem.active {
+  outline-width: 1px;
+  outline-offset: 0;
 }
 
 .well-scroll {
