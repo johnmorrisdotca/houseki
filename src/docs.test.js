@@ -113,7 +113,7 @@ describe("the README's promises", () => {
       readme.indexOf("\n## ", readme.indexOf("### The family")),
     );
     for (const { id, name, kana } of family) expect(block, id).toContain(`- [${name}](${familyRepo(id)}) (${kana}`);
-    expect(block).toContain("one of thirty-two packages");
+    expect(block).toContain("all made for the same site");
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
   });
 
