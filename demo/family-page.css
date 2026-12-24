@@ -1,0 +1,121 @@
+kazoku-page-header {
+  margin-bottom: 12px;
+}
+/* The longest game name takes a second line on a phone, so the line is kept for it in both languages. */
+@media (max-width: 420px) {
+  kazoku-page-header {
+    display: block;
+    min-height: 5.25rem;
+  }
+}
+.card {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.card h2 {
+  font-size: 1.05rem;
+}
+.card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.card ~ kazoku-page-credits {
+  display: block;
+  margin-top: 24px;
+}
+.embed-options {
+  display: grid;
+  gap: 8px;
+}
+.embed-options fieldset {
+  min-inline-size: 0;
+  margin: 0;
+}
+.embed-credit {
+  display: none;
+}
+
+/* The header keeps the same rows and height in both languages. */
+header .intro {
+  flex: 1 1 0;
+  min-height: 5.25rem;
+}
+header .name a {
+  white-space: nowrap;
+}
+@media (max-width: 1079px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 799px) {
+  header .intro {
+    min-height: 6.75rem;
+  }
+}
+@media (max-width: 480px) {
+  header .intro {
+    min-height: 8.25rem;
+  }
+  header nav a {
+    padding: 0 2px;
+  }
+}
+
+/* In an iframe: the game and its buttons, then New game, then the credit. */
+html[data-embed] body {
+  margin: 0;
+}
+html[data-embed] main {
+  padding: 4px 4px 40px;
+}
+html[data-embed]
+  :is(
+    main > :not(.layout, .embed-credit),
+    aside > :not(.fam-actions, .settings-fold),
+    .settings-fold > summary,
+    .settings-fields > :not(.fam-actions, #objective)
+  ) {
+  display: none !important;
+}
+html[data-embed] .layout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-embed] .layout > .game-screen {
+  order: -1;
+}
+html[data-embed] .layout > aside {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-embed] .embed-credit {
+  display: block;
+  position: fixed;
+  right: 4px;
+  bottom: 2px;
+  left: 4px;
+  font-size: 12px;
+  text-align: right;
+  background: var(--bg);
+}
+/* A falling game's cells follow the iframe's width alone, so the height the code asks for holds. */
+html[data-embed] .well {
+  --cell: max(18px, min(30px, calc((100vw - 90px) / var(--cols, 8))));
+}
+html[data-embed] .keys {
+  display: none;
+}
+
+/* A check box's help line goes under it, never beside it. */
+label.check {
+  flex-wrap: wrap;
+}
+label.check > .fam-help {
+  flex-basis: 100%;
+}

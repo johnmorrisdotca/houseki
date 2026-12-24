@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import * as chains from "../dist/colour-chains.js";
 import * as blocks from "../dist/magnetic-blocks.js";
-import { ORIGIN, start } from "./demo.mjs";
+import { ORIGIN, setLanguage, start } from "./demo.mjs";
 
 const counts = [32, 32, 32, 24, 8];
 const english = ["Entry level", "Easy", "Intermediate", "Hard", "Expert"];
@@ -37,7 +37,7 @@ for (const campaign of ["shizen", "arashi", "blocks"])
         `${level.number} · ${level.score}/100 · ${level.title.en}`,
       );
     }
-    await page.locator('[data-lang="ja"]').click();
+    await setLanguage(page, "ja");
     expect(await page.locator("#level optgroup").evaluateAll((groups) => groups.map((group) => group.label))).toEqual(
       japanese,
     );

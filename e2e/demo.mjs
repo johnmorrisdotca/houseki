@@ -42,7 +42,10 @@ function listen(page) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  page.on("requestfailed", (request) => errors.push(`Failed resource: ${request.url()}`));
+  page.on("requestfailed", (request) => {
+    // The preview in "Put it in your page" drops what it was still asking for when it is replaced.
+    if (request.frame() === page.mainFrame()) errors.push(`Failed resource: ${request.url()}`);
+  });
   page.on("response", (response) => {
     if (
       response.status() >= 400 &&
@@ -66,4 +69,15 @@ export async function open(page, file = "index.html") {
   await page.goto(`${ORIGIN}/${file}`);
   await page.waitForSelector(file === "api.html" ? "main h1" : "header h1");
   return errors;
+}
+
+/** Choose the page's language in the header's chooser. */
+export async function setLanguage(page, lang) {
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator(`header kazoku-language-picker button[data-v="${lang}"]`).click();
+}
+
+/** Open the header's Menu, which holds the cloths and the Help switch. */
+export async function openMenu(page) {
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
 }

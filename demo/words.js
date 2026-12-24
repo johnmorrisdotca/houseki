@@ -71,8 +71,7 @@ export const PAGES = {
 
 const SHARED = {
   en: {
-    pitch:
-      "Original gem and stone puzzle games: careful rules, tactile materials, and boards that suit a phone or a desk.",
+    pitch: "Gem and stone puzzle games with careful rules, for a phone or a desk.",
     name: "Houseki (宝石) is Japanese for a gem or precious stone.",
     nameLink: "The name",
     pageDocs: "Docs",
@@ -80,12 +79,11 @@ const SHARED = {
     games: "Game",
   },
   ja: {
-    pitch:
-      "宝石と石のオリジナルパズルゲーム。ていねいに作ったルールと手ざわりのある素材で、スマートフォンでもパソコンでも遊べます。",
+    pitch: "ルールをていねいに作った、宝石と石のパズル。スマホでもパソコンでも。",
     name: "宝石（ほうせき）は、宝石や貴石を意味する日本語です。",
     nameLink: "名前について",
     pageDocs: "ドキュメント",
-    pageApi: "APIリファレンス",
+    pageApi: "API",
     games: "ゲーム",
   },
 };

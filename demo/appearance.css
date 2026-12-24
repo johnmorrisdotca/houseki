@@ -36,14 +36,3 @@
 nav .lang {
   flex-shrink: 0;
 }
-
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
-}
-header nav a[data-say="pageApi"] {
-  inline-size: 9.5rem;
-  justify-content: center;
-  flex: none;
-}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Houseki 宝石</title>
+  <script>
+    // embed.html?game=chains&lang=ja opens that game's page with the board and its buttons only.
+    const pages = {
+      triplets: "index.html",
+      chains: "chains.html",
+      "gem-swap": "tools.html",
+      "stone-collapse": "tools.html",
+      blocks: "blocks.html",
+      tsumiki: "tsumiki.html",
+    };
+    const asked = new URLSearchParams(location.search);
+    const game = Object.hasOwn(pages, asked.get("game")) ? asked.get("game") : "triplets";
+    asked.set("game", game);
+    asked.set("embed", "1");
+    location.replace(`${pages[game]}?${asked}`);
+  </script>
+</head>
+<body>
+  <p><a href="index.html?embed=1">Houseki 宝石</a></p>
+  <!--frame:credits-->
+</body>
+</html>

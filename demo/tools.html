@@ -7,12 +7,13 @@
   <link rel="stylesheet" href="tools.css">
   <link rel="stylesheet" href="ending.css">
 </head>
-<body><main>
+<body data-game="gem-swap"><main>
 <!--family:header-->
+  <!--frame:header-->
   <!--family:pages-->
 
 <div class="layout"><aside>
-<label class="field" data-help-en="Choose Gem Swap or Stone Collapse. Press New game to start it." data-help-ja="宝石入れ替えか石くずしを選びます。「新しいゲーム」で始めます。"><span data-i="game">Game</span><select id="game"><option value="gem-swap">Gem Swap</option><option value="stone-collapse">Stone Collapse</option></select></label>
+<label class="field" data-help-en="Choose Gem Swap or Stone Collapse. Press New game to start it." data-help-ja="ジェムスワップかストーンコラプスを選びます。「新しいゲーム」で始めます。"><span data-i="game">Game</span><select id="game"><option value="gem-swap">Gem Swap</option><option value="stone-collapse">Stone Collapse</option></select></label>
 <label class="field" data-help-en="Relaxed has no clock, so you can plan each move. Arcade drops pieces on a timer. Daily is today's board, the same for everyone." data-help-ja="リラックスは時間制限がなく、じっくり考えられます。アーケードは一定の間隔で石が落ちます。デイリーは今日の盤面で、全員が同じです。"><span data-i="mode">Mode</span><select id="mode"><option value="relaxed">Relaxed</option><option value="arcade">Arcade</option><option value="daily">Daily</option></select></label>
 <label class="field" data-help-en="Short guided lessons, one idea at a time. Choose one, then press New game." data-help-ja="ひとつずつ学べる短いレッスンです。選んで「新しいゲーム」を押します。"><span data-i="lessonLabel">Learn to play</span><select id="lesson"></select></label><label class="field" data-help-en="Graded challenges from easy to hard, each with a goal. Free play has no goal. Press New game to start." data-help-ja="やさしい順に並んだ、目標つきのチャレンジです。自由に遊ぶには目標がありません。「新しいゲーム」で始めます。"><span data-i="challengeLabel">Challenge level</span><select id="level"></select></label>
 <label class="field" data-help-en="The size of the board. Bonus sizes are larger and scroll inside the play area." data-help-ja="盤面の大きさです。ボーナスの大きさは広く、遊ぶ場所の中でスクロールします。"><span data-i="board">Board</span><select id="preset"><option value="compact">Compact</option><option value="standard" selected>Standard</option><option value="wide">Wide</option><option value="tall">Tall</option><option value="extraWide">Extra wide · bonus</option><option value="deep">Deep · bonus</option><option value="large">Large · bonus</option></select></label>
@@ -33,5 +34,12 @@
 </div><section class="tool-tray" aria-labelledby="tools-title"><h3 id="tools-title" data-i="tray">Tool tray</h3><div id="inventory"></div><p id="earning"></p><p id="rare-earning" hidden></p><p id="portal-state" hidden></p><p id="preview" aria-live="polite"></p><div class="tray-actions"><button type="button" class="fam-button" id="confirm" data-accent="true" data-i="confirm">Confirm</button><button type="button" class="fam-button" id="cancel" data-i="cancel">Cancel</button></div><button type="button" class="fam-button" id="undo" data-i="undo">Undo</button><button type="button" class="fam-button" id="hint" data-i="hint">Hint</button><button type="button" class="fam-button" id="reshuffle" data-i="reshuffle">Reshuffle</button></section></div>
 <p id="size-hint" class="fam-fine" hidden></p><p id="status" aria-live="polite"></p><p id="assisted" data-i="assisted" hidden>Assisted run · a stored tool or undo was used.</p>
 </section></div><!--family:unreviewed-->
+  <section class="fam-panel card" aria-labelledby="put-title">
+    <h2 id="put-title">Put it in your page</h2>
+    <p id="put-text">Choose a game, then copy the code for your page.</p>
+    <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="iframe" sizes="320 480 640" size="480" open-href="embed.html" docs-href="docs/"></kazoku-embed-panel>
+  </section>
+  <script type="module" src="embed-panel.js"></script>
+  <!--frame:credits-->
   <!--family:footer-->
 </main><!--family:scripts tools.js--></body></html>

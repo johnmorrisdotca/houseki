@@ -102,6 +102,11 @@ try {
 }
 catalog();
 if (!restoreSavedGame()) newGame();
+const asked = new URLSearchParams(location.search).get("game");
+if (engines[asked] && $("#game").value !== asked) {
+  $("#game").value = asked;
+  $("#game").dispatchEvent(new Event("change"));
+}
 window.addEventListener("pagehide", save);
 requestAnimationFrame(frame);
 
