@@ -8760,7 +8760,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -8933,7 +8933,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -9092,7 +9092,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -9256,7 +9256,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -9426,7 +9426,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -9605,7 +9605,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -9758,7 +9758,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -9917,7 +9917,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -10079,7 +10079,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -10255,7 +10255,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -10411,7 +10411,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -10573,7 +10573,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -10735,7 +10735,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -10903,7 +10903,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -11073,7 +11073,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -11246,7 +11246,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -11405,7 +11405,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -11570,7 +11570,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -11741,7 +11741,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -11908,7 +11908,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -12070,7 +12070,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -12235,7 +12235,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -12447,7 +12447,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -12638,7 +12638,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -12838,7 +12838,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -13044,7 +13044,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -13250,7 +13250,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -13456,7 +13456,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -13656,7 +13656,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -13859,7 +13859,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -14044,7 +14044,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -14238,7 +14238,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Use Pull to split one block across two marked red columns.",
-          ja: "引力でブロックを分け、2つの印の赤い列に届けます。",
+          ja: "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
         },
         options: {
           mode: "relaxed",
@@ -20732,7 +20732,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -20998,7 +20998,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -21267,7 +21267,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -21539,7 +21539,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -21805,7 +21805,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -22077,7 +22077,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -22337,7 +22337,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -22606,7 +22606,7 @@ export const contentData: MagneticContentData = {
         },
         objective: {
           en: "Clear blue, then green, then switch to Pull for the red target.",
-          ja: "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+          ja: "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
         },
         options: {
           mode: "relaxed",
@@ -22869,14 +22869,14 @@ export const contentData: MagneticContentData = {
         },
       },
     ],
-    checksum: "5511460814bdb267df2eac9f849e076f95e4980ed1b32835d96755dd7a9a50b7",
+    checksum: "e84a2eab32608d1ccbbdc10f015587ab745dae0df964a25fd4c007be69d9e963",
   },
   lessons: [
     {
       id: "calm-bonds",
       title: {
         en: "Calm keeps bonds",
-        ja: "静穏では結合が続く",
+        ja: "「穏やか」ではつながったまま",
       },
       objective: {
         en: "Place a bonded block on an uneven stack. Its gems settle together as one connected group.",
@@ -22995,11 +22995,11 @@ export const contentData: MagneticContentData = {
       id: "magnetic-split",
       title: {
         en: "Pull separates columns",
-        ja: "引力で列が分かれる",
+        ja: "「引き寄せ」で列が分かれる",
       },
       objective: {
         en: "Place the same square on Pull. The bonds break and each column settles independently.",
-        ja: "同じ四角ブロックを引力の床に置きます。結合が切れ、列ごとに落ちます。",
+        ja: "同じ四角ブロックを「引き寄せ」の床に置きます。結合が切れ、列ごとに落ちます。",
       },
       options: {
         mode: "relaxed",
@@ -23106,7 +23106,7 @@ export const contentData: MagneticContentData = {
         },
         {
           en: "Place the same square on Pull. The bonds break and each column settles independently.",
-          ja: "同じ四角ブロックを引力の床に置きます。結合が切れ、列ごとに落ちます。",
+          ja: "同じ四角ブロックを「引き寄せ」の床に置きます。結合が切れ、列ごとに落ちます。",
         },
       ],
     },
@@ -23118,7 +23118,7 @@ export const contentData: MagneticContentData = {
       },
       objective: {
         en: "Select Pull with the one-use Floor Switch, then hard-drop to remove the contacted support layer.",
-        ja: "1回分の床スイッチで引力を選び、ハードドロップで接触した支えを壊します。",
+        ja: "1回分の床スイッチで「引き寄せ」を選び、ハードドロップで接触した支えを壊します。",
       },
       options: {
         mode: "relaxed",
@@ -23229,7 +23229,7 @@ export const contentData: MagneticContentData = {
         },
         {
           en: "Select Pull with the one-use Floor Switch, then hard-drop to remove the contacted support layer.",
-          ja: "1回分の床スイッチで引力を選び、ハードドロップで接触した支えを壊します。",
+          ja: "1回分の床スイッチで「引き寄せ」を選び、ハードドロップで接触した支えを壊します。",
         },
       ],
     },

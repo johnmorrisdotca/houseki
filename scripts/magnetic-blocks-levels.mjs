@@ -83,7 +83,7 @@ export function generateContent() {
             "Layered support sequence",
             "重なる支えの順序",
             "Clear blue, then green, then switch to Pull for the red target.",
-            "青、緑の順に消し、最後に引力へ切り替えて赤い目標を消します。",
+            "青、緑の順に消し、最後に「引き寄せ」へ切り替えて赤い目標を消します。",
           ]
         : band === "hard"
           ? [
@@ -97,7 +97,7 @@ export function generateContent() {
                 "Two marked columns",
                 "2つの印の列",
                 "Use Pull to split one block across two marked red columns.",
-                "引力でブロックを分け、2つの印の赤い列に届けます。",
+                "「引き寄せ」でブロックを分け、2つの印の赤い列に届けます。",
               ]
             : [
                 "Open landing",

@@ -108,6 +108,6 @@ export const text = {
     finished: "使える手と道具がありません。",
     clearing: "処理中…",
     disabled: "道具は無効です。",
-    small: "石が小さい盤面です。Compactでは石が大きくなります。",
+    small: "石が小さい盤面です。「コンパクト」では石が大きくなります。",
   },
 };

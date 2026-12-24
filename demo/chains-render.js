@@ -8,6 +8,7 @@ import { $, s, symbols } from "./chains-state.js";
 import { words } from "./chains-words.js";
 import { applyAction, landingCells, levelManifest, powerDropPreview, tutorialManifest } from "./dist/colour-chains.js";
 import { updateEnding } from "./ending.js";
+import { gemWord } from "./option-words.js";
 
 function gemMarkup(gem, extra = "") {
   const target = s.game?.settings.goal?.kind === "clear-targets" && s.game.settings.goal.targetIds.includes(gem.id);
@@ -15,7 +16,7 @@ function gemMarkup(gem, extra = "") {
     extra.includes("gravity-destination") || extra.includes("power-drop-ghost")
       ? 'style="position:absolute;inset:6%;pointer-events:none"'
       : "";
-  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${gem.magnetic ? "magnetic" : ""} ${target ? "goal-target" : ""} ${extra}" ${overlay} role="img" aria-label="${gem.colour}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}${gem.magnetic ? (s.lang === "en" ? ", magnetic" : ", 磁力あり") : ""}">${symbols[gem.colour]}${gem.magnetic ? '<small aria-hidden="true">✧</small>' : ""}</span>`;
+  return `<span ${gem.id !== undefined ? `data-id="${gem.id}"` : ""} class="gem ${gem.colour} ${gem.magnetic ? "magnetic" : ""} ${target ? "goal-target" : ""} ${extra}" ${overlay} role="img" aria-label="${gemWord(gem.colour, s.lang)}${target ? (s.lang === "en" ? ", target" : ", 目標") : ""}${gem.magnetic ? (s.lang === "en" ? ", magnetic" : ", 磁力あり") : ""}">${symbols[gem.colour]}${gem.magnetic ? '<small aria-hidden="true">✧</small>' : ""}</span>`;
 }
 export function render() {
   refreshAppearanceLanguage(s.lang);
