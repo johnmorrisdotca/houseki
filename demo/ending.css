@@ -49,14 +49,3 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.game-screen .ending-card .fam-button {
-  background: var(--surface, #faf7ef);
-  color: var(--ink, #202720);
-  border: 1px solid #bcb09b;
-  box-shadow: none;
-}
-.game-screen .ending-card button[data-accent] {
-  background: var(--accent, #b5452c);
-  color: #fff;
-  border-color: transparent;
-}

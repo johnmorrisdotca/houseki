@@ -20,7 +20,7 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
-.full-cell {
+button.full-cell {
   width: var(--size);
   height: var(--size);
   padding: 0;
@@ -90,9 +90,6 @@
   min-height: 44px;
   text-align: left;
 }
-#inventory [aria-pressed="true"] {
-  outline: 3px solid #efd277;
-}
 #inventory button:disabled {
   opacity: 0.5;
 }
@@ -126,31 +123,14 @@
     text-align: center;
   }
 }
+@media (min-width: 981px) {
+  .full-board {
+    --size: min(42px, calc((100vw - 76px) / var(--cols) - 2px), max(20px, calc((100dvh - 400px) / var(--rows) - 2px)));
+  }
+}
 @media (max-width: 980px) {
   .full-play {
     gap: 12px;
-  }
-  .full-board {
-    --size: min(42px, calc((100vw - 76px - var(--cols) * 2px) / var(--cols)));
-  }
-}
-
-@media (max-width: 980px) {
-  header {
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  nav {
-    gap: 6px;
-  }
-  nav .fam-button {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-}
-@media (max-width: 980px) {
-  nav .api-link {
-    display: none;
   }
   .full-board {
     --size: min(
@@ -159,14 +139,6 @@
       max(28px, calc((100dvh - 540px) / var(--rows)))
     );
   }
-}
-.field input {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--page);
 }
 .full-cell.portal {
   background: #162019;
@@ -195,7 +167,7 @@
   max-width: 100%;
 }
 .board-scroll[data-oversized="true"] {
-  max-height: min(65dvh, 600px);
+  max-height: clamp(220px, 100dvh - 400px, 600px);
   overflow: auto;
   overscroll-behavior: contain;
   border-radius: 12px;

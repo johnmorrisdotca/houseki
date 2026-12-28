@@ -95,7 +95,7 @@ export function render() {
   if (inventory.dataset.catalog !== tools.join(",")) {
     inventory.dataset.catalog = tools.join(",");
     inventory.innerHTML = tools
-      .map((tool) => `<button type="button" class="fam-button" data-tool="${tool}"></button>`)
+      .map((tool) => `<button type="button" class="fam-chip" data-tool="${tool}"></button>`)
       .join("");
   }
   for (const button of inventory.children) {

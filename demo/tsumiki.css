@@ -1,14 +1,20 @@
+@media (min-width: 981px) {
+  .game-screen {
+    --tsumiki-width: clamp(14rem, 100dvh - 450px, 26rem);
+  }
+}
+
 /* Tsumiki's own: an eight by eight board that fits a phone, and a tray of three shapes under it. */
 .tsumiki-grid {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   gap: 2px;
-  width: min(100%, 26rem);
+  width: min(100%, var(--tsumiki-width, 26rem));
   margin: 0.75rem auto;
   aspect-ratio: 1;
   touch-action: manipulation;
 }
-.tsumiki-cell {
+button.tsumiki-cell {
   appearance: none;
   border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   border-radius: 4px;
@@ -55,11 +61,11 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
-  width: min(100%, 26rem);
+  width: min(100%, var(--tsumiki-width, 26rem));
   min-height: 6.5rem;
   margin: 0 auto 0.5rem;
 }
-.tsumiki-slot {
+button.tsumiki-slot {
   appearance: none;
   display: grid;
   place-items: center;

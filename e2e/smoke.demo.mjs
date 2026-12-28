@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { ORIGIN, open, setLanguage, start } from "./demo.mjs";
+import { ORIGIN, open, pageLinks, setLanguage, start } from "./demo.mjs";
 
 const PAGES = [
   { file: "index.html", title: "Houseki 宝石 — Match-3 gem puzzles", current: "Falling Triplets", play: "#well" },
@@ -51,12 +51,12 @@ for (const { file, title, current, play } of PAGES) {
       page.locator('header a[href$="/npm" i], header a[href*="npmjs.com/package/@johnmorrisdotca/houseki"]'),
     ).toHaveCount(1);
     await expect(page.locator('header a[href="https://github.com/johnmorrisdotca/houseki"]')).toHaveCount(1);
-    await expect(page.locator('header a[href="api.html"]')).toHaveCount(1);
+    await expect((await pageLinks(page)).and(page.locator('a[href="api.html"]'))).toHaveCount(1);
     // The footer names the whole family, each by its demo, this one marked.
-    const family = page.locator("footer .family a");
+    const family = page.locator("footer .fam-kinds li a");
     expect(await family.count()).toBeGreaterThanOrEqual(33);
-    await expect(page.locator('footer .family a[aria-current="page"]')).toHaveText("Houseki");
-    await expect(page.locator('footer .family a[href="https://johnmorrisdotca.github.io/karakuri/"]')).toHaveText(
+    await expect(page.locator('footer .fam-kinds li a[aria-current="page"]')).toHaveText("Houseki");
+    await expect(page.locator('footer .fam-kinds li a[href="https://johnmorrisdotca.github.io/karakuri/"]')).toHaveText(
       "Karakuri",
     );
     // The page chooser marks the page being read.
@@ -66,14 +66,30 @@ for (const { file, title, current, play } of PAGES) {
   });
 }
 
+test("the front page links to six games and opens the embed panel from its old address", async ({ page }) => {
+  const errors = await open(page, "index.html#embed-panel");
+  const tabs = page.locator("[data-family-tabs] [role=tab]");
+  await expect(tabs.and(page.locator('[href="#use"]'))).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#embed-panel")).toBeVisible();
+  await tabs.and(page.locator('[href="#how"]')).click();
+  const guides = page.locator("#how .fam-facts");
+  await expect(guides.locator("dt a")).toHaveCount(6);
+  await expect(guides.locator("dd")).toHaveText(Array(6).fill(/\S/));
+  await setLanguage(page, "ja");
+  await expect(guides.locator("dd")).toHaveText(Array(6).fill(/[ぁ-ん]/));
+  await tabs.and(page.locator('[href="#play"]')).click();
+  await expect(page.locator("#well")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("the language chooser speaks Japanese in the header, the footer and the page, and the choice survives a reload", async ({
   page,
 }) => {
   const errors = await open(page, "chains.html");
   await setLanguage(page, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await expect(page.locator("header .intro p").first()).toContainText("宝石と石のパズル");
-  await expect(page.locator("footer .family span").first()).toHaveText("ファミリー：");
+  await expect(page.locator('header .intro [data-say="pitch"]')).toContainText("宝石と石のパズル");
+  await expect(page.locator("footer .fam-one a")).toHaveText(/^\d+のオープンソースパッケージ$/);
   await expect(page.locator("#unreviewed")).toBeVisible();
   await expect(page.locator('.game-screen h2[data-i="title"]')).toHaveText("色の連鎖");
   await page.reload();
@@ -134,7 +150,7 @@ test("the API reference lists every entry point, in the family's header and foot
   expect(await page.locator("article").count()).toBeGreaterThan(100);
   await page.locator("#falling-triplets-createGame h3 a").click();
   await expect(page.locator("main pre").first()).toContainText("@johnmorrisdotca/houseki/falling-triplets");
-  await expect(page.locator('footer .family a[aria-current="page"]')).toHaveText("Houseki");
+  await expect(page.locator('footer .fam-kinds li a[aria-current="page"]')).toHaveText("Houseki");
   expect(errors).toEqual([]);
 });
 

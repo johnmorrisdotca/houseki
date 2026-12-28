@@ -1,3 +1,19 @@
+/* Allow room above the board for the header, game links and controls on a desk. */
+@media (min-width: 981px) {
+  .game-screen {
+    --board-space: 450px;
+  }
+  #play .game-screen {
+    --board-space: 520px;
+  }
+  .game-screen .play-area {
+    padding-block: 12px;
+  }
+  .controls .fam-button {
+    padding-inline: 9px;
+  }
+}
+
 /* The game panel, the board, the gems, the next piece and the controls. */
 .game-screen {
   min-width: 0;
@@ -42,7 +58,8 @@
     inset 0 0 0 1px #fff7dc;
 }
 .well {
-  --cell: min(48px, calc((100vw - 84px) / var(--cols)), calc((100dvh - 340px) / var(--rows)));
+  --cell-height: max(16px, calc((100dvh - var(--board-space)) / (var(--rows) + 1.26)));
+  --cell: min(48px, calc((100vw - 84px) / var(--cols)), var(--cell-height));
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--cell));
   gap: 2px;

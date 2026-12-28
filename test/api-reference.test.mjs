@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { test } from "vitest";
-import { apiOf, apiPage } from "../scripts/api.mjs";
+import { apiOf, iconLink } from "../scripts/api.mjs";
 
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
@@ -37,9 +37,9 @@ test("namespace examples use the source-matched package export paths", async () 
   }
 });
 
-test("API favicon data is escaped as one safe link attribute", () => {
+test("Site favicon data is escaped as one safe link attribute", () => {
   const icon = 'data:image/svg+xml,<svg viewBox="0 0 32 32"><text>◆</text></svg>';
-  const html = apiPage({ id: "kazu", name: "Houseki", icon, api: { total: 0, html: "" } });
+  const html = iconLink(icon);
   const link = html.match(/<link rel="icon" href="([^"]*)" \/>/);
   assert.ok(link, "favicon link is present");
   assert.ok(link[1].includes("&quot;"), "quotes inside the URI are encoded");

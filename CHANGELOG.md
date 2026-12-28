@@ -4,9 +4,12 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-28
+
 ### Fixed
 
 - The stones waiting above the board show their colours. A highlight ring covered the small stones and they looked blank. 盤の上で待っている小さい石にも色が見えるようになりました。強調の輪が石を覆い、白く見えていました。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [0.6.1] - 2026-12-24
 
@@ -172,7 +175,8 @@ Nothing that was exported has changed. The README is the family's one layout, in
 - An experimental Magnetic Blocks engine with bonded squares, magnetic floor schedules, a Floor Switch and impact drops.
 - Typed entry points, a generated API reference, an MIT licence and reproducible package checks.
 
-[Unreleased]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/johnmorrisdotca/houseki/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/johnmorrisdotca/houseki/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/johnmorrisdotca/houseki/compare/v0.4.3...v0.5.0

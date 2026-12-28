@@ -1,7 +1,8 @@
 /* Small screens and reduced motion. */
 @media (max-width: 980px) {
   .well {
-    --cell: min(42px, calc((100vw - 84px) / var(--cols)), calc((100dvh - 340px) / var(--rows)));
+    --cell-height: calc((100dvh - 340px) / var(--rows));
+    --cell: min(42px, calc((100vw - 84px) / var(--cols)), var(--cell-height));
   }
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -35,7 +36,7 @@
 }
 @media (max-width: 380px) {
   .well {
-    --cell: min(36px, calc((100vw - 84px) / var(--cols)), calc((100dvh - 340px) / var(--rows)));
+    --cell: min(36px, calc((100vw - 84px) / var(--cols)), var(--cell-height));
   }
   .play-area {
     gap: 4px;

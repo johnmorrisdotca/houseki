@@ -170,10 +170,10 @@ export function renderHud(force = false) {
     `${t("placed")} ${s.game.placements}/${s.game.settings.pieceLimit}`,
   );
   const current = $("#current-floor");
-  current.className = `floor-chip ${floorClasses(floor)}`;
+  current.dataset.lit = String(floor === "magnetic");
   current.textContent = `${floor === "magnetic" ? "✧" : "●"} ${floorLabel(floor)}`;
   const next = $("#next-floor");
-  next.className = `floor-chip ${floorClasses(s.game.nextFloor)}`;
+  next.dataset.lit = String(s.game.nextFloor === "magnetic");
   next.textContent = `${s.game.nextFloor === "magnetic" ? "✧" : "●"} ${floorLabel(s.game.nextFloor)}`;
   $("#charges").textContent = s.game.floorSwitchCharges ? "1" : "0";
   $("#charges").dataset.tone = s.game.floorSwitchCharges ? "good" : "bad";

@@ -1,3 +1,7 @@
+import { words as chains } from "./chains-words.js";
+import { words as triplets } from "./demo-words.js";
+import { text as tools } from "./tools-words.js";
+
 // The words the family's header and footer say on each page of the demo, in both languages. A page's script
 // hands its page's table to `familyLanguage`, and scripts/site.mjs builds the pages from the same table.
 export const PAGES = {
@@ -69,6 +73,28 @@ export const PAGES = {
   },
 };
 
+export const GAMES = {
+  triplets: PAGES.triplets.link,
+  chains: PAGES.chains.link,
+  "gem-swap": { en: "Gem Swap", ja: "ジェムスワップ" },
+  "stone-collapse": { en: "Stone Collapse", ja: "ストーンコラプス" },
+  blocks: PAGES.blocks.link,
+  tsumiki: PAGES.tsumiki.link,
+};
+
+export const blockHelp = {
+  en: "Rotate the 2×2 block. Calm keeps bonded gems together; Pull separates them into columns.",
+  ja: "2×2ブロックを回転します。「穏やか」では宝石がつながったまま落ち、「引き寄せ」では列ごとに分かれて落ちます。",
+};
+export const tsumikiHelp = {
+  en: "Choose a shape in the tray, then the square for its top left. A full row or column clears.",
+  ja: "トレーの形を選び、形の左上が入るマスを押します。行か列がそろうと消えます。",
+};
+const blockGoal = {
+  en: "Connect four or more gems of the same colour side by side or vertically to clear them.",
+  ja: "同じ色の宝石を縦か横に4つ以上つなげると消えます。",
+};
+
 const SHARED = {
   en: {
     pitch: "Gem and stone puzzle games with careful rules, for a phone or a desk.",
@@ -94,6 +120,14 @@ export function pageWords(page) {
   for (const lang of ["en", "ja"]) {
     words[lang] = { ...SHARED[lang], foot: PAGES[page].foot[lang], status: PAGES[page].status[lang] };
     for (const [key, one] of Object.entries(PAGES)) words[lang][`page_${key}`] = one.link[lang];
+    if (page !== "triplets") continue;
+    for (const [game, name] of Object.entries(GAMES)) words[lang][`game_${game}`] = name[lang];
+    words[lang].how_triplets = triplets[lang].help;
+    words[lang].how_chains = chains[lang].help;
+    words[lang]["how_gem-swap"] = tools[lang].swap;
+    words[lang]["how_stone-collapse"] = tools[lang].collapse;
+    words[lang].how_blocks = `${blockHelp[lang]} ${blockGoal[lang]}`;
+    words[lang].how_tsumiki = tsumikiHelp[lang];
   }
   return words;
 }

@@ -22,19 +22,16 @@ aside h2 {
   margin: 0;
   font-size: 1.1rem;
 }
-.field {
+aside .fam-row:not(.check) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 5px;
   font-size: 0.9rem;
   font-weight: 600;
 }
-.field select {
-  min-height: 44px;
+aside .fam-field {
   width: 100%;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--page);
-  padding: 0 10px;
+  min-height: 44px;
 }
 aside p {
   margin: 0;
@@ -46,8 +43,6 @@ aside .micro {
   color: var(--muted);
 }
 .check {
-  display: flex;
-  align-items: center;
   gap: 8px;
   min-height: 32px;
 }

@@ -1,45 +1,52 @@
 /* The row of links to the demo's pages, and the goal counters. */
 .pages {
-  margin: 4px 0 14px;
+  margin: 4px 0 8px;
 }
-.pages .fam-button[aria-current="page"] {
-  background: var(--ink);
-  color: var(--surface);
-  border-color: var(--ink);
-}
-
 p[data-say="status"] {
   line-height: 20px;
-  min-height: 40px;
-  margin: 12px 0;
-}
-
-.pages .fam-label {
-  line-height: 20px;
   min-height: 20px;
+  margin: 0 0 6px;
 }
 
 /* Reserve the longer label's room so game navigation wraps identically in both languages. */
 .pages .fam-label {
   flex: 0 0 52px;
+  line-height: 20px;
+  min-height: 20px;
 }
-.pages .fam-actions {
+.pages .fam-seg a {
+  color: color-mix(in srgb, var(--ink) 80%, var(--tray));
+}
+.pages .fam-seg {
   min-width: 0;
   max-width: 100%;
 }
-.pages .fam-button {
+.pages a {
   flex: none;
+  justify-content: center;
   white-space: nowrap;
 }
-.pages .fam-button:nth-child(1),
-.pages .fam-button:nth-child(2) {
+.pages a:nth-child(1),
+.pages a:nth-child(2) {
   width: 128px;
 }
-.pages .fam-button:nth-child(3) {
+.pages a:nth-child(3) {
   width: 252px;
 }
-.pages .fam-button:nth-child(4) {
+.pages a:nth-child(4) {
   width: 152px;
+}
+
+.pages a:nth-child(5) {
+  width: 94px;
+}
+#play {
+  padding: 8px 0 0;
+}
+@media (max-width: 980px) {
+  #play {
+    margin-inline: -1px;
+  }
 }
 
 /* Goal counters reserve the same line boxes for Latin and Japanese fonts. */
@@ -66,4 +73,10 @@ p[data-say="status"] {
 }
 .well-scroll[data-authored-fit="true"] .gem {
   font-size: clamp(6px, calc(var(--cell) * 0.42), 18px);
+}
+/* On a small phone the line above the games may need two rows; both are kept in both languages. */
+@media (max-width: 380px) {
+  .fam-fine[data-say="status"] {
+    min-height: 40px;
+  }
 }
