@@ -1,4 +1,3 @@
-import { words } from "./family-appearance.js";
 import { saySettings } from "./option-words.js";
 
 let lastLanguage = "";
@@ -14,16 +13,6 @@ export function preferredLanguage(fallback = "en") {
   return fallback === "ja" ? "ja" : "en";
 }
 export function refreshAppearanceLanguage(lang) {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
-  const t = words[lang] ?? words.en;
-  const group = document.querySelector(".cloth");
-  group?.setAttribute("aria-label", t.cloth);
-  for (const button of document.querySelectorAll("button[data-cloth]")) {
-    button.setAttribute("aria-label", t[`cloth_${button.dataset.cloth}`]);
-    button.title = t[`cloth_${button.dataset.cloth}`];
-  }
   const label = document.querySelector("[data-piece-label]");
   if (label) label.textContent = lang === "ja" ? "石の見た目" : "Piece appearance";
   const select = document.getElementById("pieces");

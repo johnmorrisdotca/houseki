@@ -2,7 +2,7 @@
 // It starts from the game the page is showing and follows the Game list where a page has one.
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { embedFrame, GAMES } from "./embed-code.js";
-import { PAGES } from "./words.js";
+import { GAMES as NAMES } from "./words.js";
 
 const WORDS = {
   en: {
@@ -16,15 +16,6 @@ const WORDS = {
     credit: "Houseki は MIT ライセンスのオープンソースです。",
   },
 };
-const NAMES = {
-  triplets: PAGES.triplets.link,
-  chains: PAGES.chains.link,
-  "gem-swap": { en: "Gem Swap", ja: "ジェムスワップ" },
-  "stone-collapse": { en: "Stone Collapse", ja: "ストーンコラプス" },
-  blocks: PAGES.blocks.link,
-  tsumiki: PAGES.tsumiki.link,
-};
-
 const panel = document.getElementById("embed-panel");
 const list = document.getElementById("game");
 const lang = () => (document.documentElement.lang === "ja" ? "ja" : "en");

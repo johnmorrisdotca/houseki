@@ -24,6 +24,9 @@ export const ORIGIN = `http://houseki.test:${port}/houseki`;
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
+  await page.route("https://johnmorrisdotca.github.io/kazoku-ui/cards/**", (route) =>
+    route.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" />', contentType: "image/svg+xml" }),
+  );
   await page.route(`${new URL(ORIGIN).origin}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     if (!pathname.startsWith("/houseki/")) return route.fulfill({ status: 404, body: "" });
@@ -80,4 +83,13 @@ export async function setLanguage(page, lang) {
 /** Open the header's Menu, which holds the cloths and the Help switch. */
 export async function openMenu(page) {
   await page.locator("header kazoku-menu.fam-menu button.opener").click();
+}
+
+/** Page links move into the Menu on phones. */
+export async function pageLinks(page) {
+  const links = page.locator("header nav > a");
+  if (await links.first().isVisible()) return links;
+  const menuLinks = page.locator("header kazoku-menu.fam-menu .fam-menu-pages > a");
+  if (!(await menuLinks.first().isVisible())) await openMenu(page);
+  return menuLinks;
 }

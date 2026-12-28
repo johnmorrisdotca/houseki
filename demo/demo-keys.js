@@ -34,6 +34,7 @@ export function bindKeys() {
     Numpad2: "drop",
   };
   document.addEventListener("keydown", (event) => {
+    if (document.getElementById("play").hidden) return;
     const target = event.target instanceof HTMLElement ? event.target : null;
     const withinGame = target?.closest(".game-screen") || document.activeElement === document.body;
     if (!withinGame || target?.closest('input,select,textarea,[contenteditable]:not([contenteditable="false"])'))

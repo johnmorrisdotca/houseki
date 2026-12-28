@@ -1,5 +1,6 @@
 // Magnetic Blocks: the words on the page, in English and Japanese.
 import { s } from "./blocks-state.js";
+import { blockHelp } from "./words.js";
 
 const text = {
   en: {
@@ -13,7 +14,7 @@ const text = {
     impact: "Magnetic Impact on hard drop",
     new: "New game",
     restart: "Restart",
-    help: "Rotate the 2×2 block. Calm keeps bonded gems together; Pull separates them into columns.",
+    help: blockHelp.en,
     material: "Board material",
     animations: "Animation",
     reduced: "Reduce motion",
@@ -85,7 +86,7 @@ const text = {
     impact: "ハードドロップ時の磁気衝撃",
     new: "新しいゲーム",
     restart: "やり直す",
-    help: "2×2ブロックを回転します。「穏やか」では宝石がつながったまま落ち、「引き寄せ」では列ごとに分かれて落ちます。",
+    help: blockHelp.ja,
     material: "盤面の素材",
     animations: "アニメーション",
     reduced: "動きを減らす",

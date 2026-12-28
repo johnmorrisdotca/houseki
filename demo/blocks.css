@@ -114,24 +114,8 @@
   height: 25px;
 }
 .floor-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border: 1px solid #fff7;
-  border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 700;
   white-space: nowrap;
-}
-.floor-chip.calm {
-  background: #d9c18b;
-  color: #29261d;
-}
-.floor-chip.magnetic {
-  background: #37596b;
-  color: #fff;
-  border-color: #c4d8e2;
 }
 .game-info {
   min-width: 0;
@@ -178,14 +162,14 @@
 }
 .well {
   width: max-content;
-  --cell: max(24px, min(40px, calc((100vw - 86px) / var(--cols)), calc((100dvh - 385px) / var(--rows))));
+  --cell: max(24px, min(40px, calc((100vw - 86px) / var(--cols)), calc((100dvh - 605px) / var(--rows))));
   gap: 2px;
   padding: 5px;
   background: var(--blocks-board);
   touch-action: none;
 }
 .well[data-width="16"] {
-  --cell: max(18px, min(30px, calc((100vw - 88px) / var(--cols)), calc((100dvh - 385px) / var(--rows))));
+  --cell: max(18px, min(30px, calc((100vw - 88px) / var(--cols)), calc((100dvh - 605px) / var(--rows))));
 }
 .cell {
   border-radius: 6px;
@@ -317,13 +301,6 @@
   flex-wrap: wrap;
   gap: 6px;
 }
-.tray-options .fam-button {
-  min-height: 40px;
-}
-.tray-options [aria-pressed="true"] {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
-}
 .tray-options .apply-floor {
   margin-left: auto;
 }
@@ -333,7 +310,7 @@
   padding: 4px 4px 0;
 }
 .well-scroll[data-oversized="true"] {
-  max-height: min(65dvh, 680px);
+  max-height: clamp(200px, 100dvh - 605px, 680px);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -360,7 +337,19 @@
     filter: brightness(1.65);
   }
 }
+@media (min-width: 981px) {
+  .switch-tray {
+    padding-block: 6px;
+    margin-block: 0;
+  }
+  .switch-tray > p {
+    margin-block: 2px;
+  }
+}
 @media (max-width: 980px) {
+  .well-scroll[data-oversized="true"] {
+    max-height: min(65dvh, 680px);
+  }
   .blocks-layout {
     grid-template-columns: minmax(0, 1fr);
   }

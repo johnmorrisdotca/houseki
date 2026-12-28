@@ -47,12 +47,12 @@ function setup() {
   layer.className = "ending-layer";
   layer.hidden = true;
   layer.innerHTML =
-    '<section class="ending-card" role="dialog" tabindex="-1" aria-labelledby="ending-title" aria-describedby="ending-detail"><h2 id="ending-title"></h2><p id="ending-detail"></p><p id="ending-score"></p><div class="ending-actions"><button type="button" class="fam-button ending-restart" data-accent="true"></button><button type="button" class="fam-button ending-next"></button><button type="button" class="fam-button ending-view"></button></div></section>';
+    '<section class="ending-card" role="dialog" tabindex="-1" aria-labelledby="ending-title" aria-describedby="ending-detail"><h2 id="ending-title"></h2><p id="ending-detail"></p><p id="ending-score"></p><div class="ending-actions"><button type="button" class="fam-button ending-restart" data-primary="true"></button><button type="button" class="fam-button ending-next"></button><button type="button" class="fam-button ending-view"></button></div></section>';
   screen.append(layer);
   card = layer.firstElementChild;
   layer.querySelector(".ending-view").addEventListener("click", close);
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !layer.hidden) {
+    if (event.key === "Escape" && !layer.closest("[hidden]")) {
       event.preventDefault();
       close();
     }
@@ -109,7 +109,7 @@ export function updateEnding({
   card.querySelector(".ending-view").textContent = t.view;
   layer.hidden = dismissed === signature;
   card.dataset.outcome = won ? "won" : phase === "lost" || outcome === "lost" ? "lost" : "finished";
-  if (entering && !layer.hidden) {
+  if (entering && !layer.closest("[hidden]")) {
     card.focus({ preventScroll: true });
     const rect = card.getBoundingClientRect();
     if (rect.top < 0 || rect.bottom > window.innerHeight) card.scrollIntoView({ block: "center", behavior: "instant" });

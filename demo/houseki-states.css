@@ -7,10 +7,10 @@
 }
 
 .well[data-width="10"] {
-  --cell: min(40px, calc((100vw - 84px) / var(--cols)), calc((100dvh - 340px) / var(--rows)));
+  --cell: min(40px, calc((100vw - 84px) / var(--cols)), var(--cell-height));
 }
 .well[data-width="12"] {
-  --cell: min(34px, calc((100vw - 84px) / var(--cols)), calc((100dvh - 340px) / var(--rows)));
+  --cell: min(34px, calc((100vw - 84px) / var(--cols)), var(--cell-height));
 }
 
 :root[data-animations="off"] .game-screen *,
@@ -46,7 +46,7 @@
 }
 .well-scroll[data-oversized="true"] {
   overflow: auto;
-  max-height: min(65dvh, 600px);
+  max-height: clamp(220px, 100dvh - var(--board-space, 340px), 600px);
   border-radius: 13px;
   overscroll-behavior: contain;
 }

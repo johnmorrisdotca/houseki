@@ -16,7 +16,7 @@ import {
 } from "./dist/tsumiki.js";
 import { updateEnding } from "./ending.js";
 import { newSeed } from "./seed.js";
-import { pageWords } from "./words.js";
+import { pageWords, tsumikiHelp } from "./words.js";
 
 const $ = (selector) => document.querySelector(selector);
 const text = {
@@ -31,7 +31,7 @@ const text = {
     noLesson: "No lesson",
     new: "New game",
     restart: "Restart",
-    help: "Choose a shape in the tray, then the square for its top left. A full row or column clears.",
+    help: tsumikiHelp.en,
     sound: "Sound effects",
     title: "Tsumiki",
     score: "Score",
@@ -63,7 +63,7 @@ const text = {
     noLesson: "レッスンなし",
     new: "新しいゲーム",
     restart: "やり直す",
-    help: "トレーの形を選び、形の左上が入るマスを押します。行か列がそろうと消えます。",
+    help: tsumikiHelp.ja,
     sound: "効果音",
     title: "積み木",
     score: "得点",

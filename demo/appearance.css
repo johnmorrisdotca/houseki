@@ -30,9 +30,3 @@
   outline: 2px solid #b9c2c9;
   outline-offset: -2px;
 }
-.cloth {
-  flex-shrink: 0;
-}
-nav .lang {
-  flex-shrink: 0;
-}

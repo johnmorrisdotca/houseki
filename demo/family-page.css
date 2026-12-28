@@ -1,13 +1,3 @@
-kazoku-page-header {
-  margin-bottom: 12px;
-}
-/* The longest game name takes a second line on a phone, so the line is kept for it in both languages. */
-@media (max-width: 420px) {
-  kazoku-page-header {
-    display: block;
-    min-height: 5.25rem;
-  }
-}
 .card {
   margin-top: 24px;
   border: 1px solid var(--rule);
@@ -21,47 +11,8 @@ kazoku-page-header {
   color: var(--muted);
   font-size: 0.9rem;
 }
-.card ~ kazoku-page-credits {
-  display: block;
-  margin-top: 24px;
-}
-.embed-options {
-  display: grid;
-  gap: 8px;
-}
-.embed-options fieldset {
-  min-inline-size: 0;
-  margin: 0;
-}
 .embed-credit {
   display: none;
-}
-
-/* The header keeps the same rows and height in both languages. */
-header .intro {
-  flex: 1 1 0;
-  min-height: 5.25rem;
-}
-header .name a {
-  white-space: nowrap;
-}
-@media (max-width: 1079px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 799px) {
-  header .intro {
-    min-height: 6.75rem;
-  }
-}
-@media (max-width: 480px) {
-  header .intro {
-    min-height: 8.25rem;
-  }
-  header nav a {
-    padding: 0 2px;
-  }
 }
 
 /* In an iframe: the game and its buttons, then New game, then the credit. */
@@ -73,12 +24,20 @@ html[data-embed] main {
 }
 html[data-embed]
   :is(
-    main > :not(.layout, .embed-credit),
+    main > :not(.layout, .fam-site, .embed-credit),
+    .fam-site > :not(#play),
     aside > :not(.fam-actions, .settings-fold),
     .settings-fold > summary,
     .settings-fields > :not(.fam-actions, #objective)
   ) {
   display: none !important;
+}
+html[data-embed] .fam-site {
+  margin: 0;
+  border: 0;
+}
+html[data-embed] #play {
+  padding: 0;
 }
 html[data-embed] .layout {
   display: flex;

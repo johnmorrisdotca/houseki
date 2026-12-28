@@ -9,6 +9,11 @@
     "ja": "宝石（ほうせき）は、宝石や貴石を意味する日本語です。"
   },
   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23f3efe4'%3E%E5%AE%9D%E7%9F%B3%3C/text%3E%3C/svg%3E",
+  "credits": {
+    "en": "The rules, boards, gems and sounds are the Houseki package's own (MIT).",
+    "ja": "ルール、盤面、石の絵、効果音は、Houseki パッケージ（MIT）のものです。",
+    "href": "https://github.com/johnmorrisdotca/houseki/blob/main/LICENSE"
+  },
   "entries": {
     ".": {
       "en": "All six native namespaces",
