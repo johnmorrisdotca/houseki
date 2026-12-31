@@ -80,9 +80,15 @@ export async function setLanguage(page, lang) {
   await page.locator(`header kazoku-language-picker button[data-v="${lang}"]`).click();
 }
 
-/** Open the header's Menu, which holds the cloths and the Help switch. */
+/** Open the header's Menu, which holds the cloths and the Help switch. A click before the page's script is ready is lost, so it is made again until the Menu says it is open. */
 export async function openMenu(page) {
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  const opener = page.locator("header kazoku-menu.fam-menu button.opener");
+  for (let tries = 0; tries < 20; tries += 1) {
+    if ((await opener.getAttribute("aria-expanded")) === "true") return;
+    await opener.click();
+    await page.waitForTimeout(50 * tries);
+  }
+  throw new Error("The Menu did not open");
 }
 
 /** Page links move into the Menu on phones. */

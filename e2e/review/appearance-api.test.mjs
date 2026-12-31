@@ -32,7 +32,7 @@ test("piece appearance, saved preferences and API links", async ({ browser }) =>
     assert.equal(await page.locator("button[data-cloth]").count(), 5);
     assert.equal(await page.locator("#pieces").count(), 1);
     for (const colour of ["green", "blue", "red", "black", "wood"]) {
-      if (!(await page.locator(`button[data-cloth="${colour}"]`).isVisible())) await openMenu(page);
+      await openMenu(page);
       await page.locator(`button[data-cloth="${colour}"]`).click();
       assert.equal(await page.locator("html").getAttribute("data-cloth"), colour);
       assert.equal(await page.locator(`button[data-cloth="${colour}"]`).getAttribute("aria-checked"), "true");
